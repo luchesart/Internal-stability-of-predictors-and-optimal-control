@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+SevenBridge.lean SHA256 c9b617614b9803ccad8bbc8098b835ec0d66f5c7b605604a882c10c4699b42dc
+'Seven.exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.wait_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

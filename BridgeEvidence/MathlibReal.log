@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+MathlibReal.lean SHA256 7d4f9d274ef9c5b06f8d056a9c245fcccb7e87774778e54b9452d3ffb99c52fd
+'Predictors.realField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Predictors.realComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

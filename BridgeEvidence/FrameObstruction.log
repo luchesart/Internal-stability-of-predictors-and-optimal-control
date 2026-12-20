@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+FrameObstruction.lean SHA256 0c485f0f85acba7727441fec1f73cb76a53029ae5a0eabbca961666a2a688ca5
+'PhaseMass.Shared.Frame.Realization.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseMass.Shared.Frame.Realization.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

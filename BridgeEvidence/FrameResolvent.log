@@ -1,0 +1,4 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+FrameResolvent.lean SHA256 0d41648105d0b929320c5a3b5fb3029691608044cbd3a588dc6a1804f2e38e6b
+'PhaseMass.Shared.Frame.Realization.matrix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

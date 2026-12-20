@@ -1,0 +1,16 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+PriceSupremum.lean SHA256 58ca0603c7c957823e46204673bd832fcf2c8c2d8e494e8c133f45f899e92674
+'Steer.Schedule.Price.Concrete.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.cutOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.onePrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.upperPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.scoresPresent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.isBid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.fixedLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.announcedLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steer.Schedule.Price.Concrete.delayLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

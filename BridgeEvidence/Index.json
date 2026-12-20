@@ -1,0 +1,381 @@
+{
+  "version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "sourceSha256": {
+    "MathlibReal.lean": "7d4f9d274ef9c5b06f8d056a9c245fcccb7e87774778e54b9452d3ffb99c52fd",
+    "PhasePolynomials.lean": "51310152b17fe48ccec39710ce096580480f5d9a35742969d667de40b63182ef",
+    "GainPolynomials.lean": "e343273485e4ff6b5c1a011b7dfff9033ee42ecd2768fba46538677de3a0afce",
+    "ContactBridge.lean": "e613ee72bb845e1c1a3b855444ed7b512042e42b962a3dfda5c851fcb7217bee",
+    "SharedPort.lean": "e6d36508c6f25c01c23b8496b55ac81d35c7c74933f811ee06165dcff44b8ef8",
+    "FrameBridge.lean": "9466069c37d2abd54f0f90b8a015ae17d7941088deeb9130d11662a43c0ead1e",
+    "FrameSign.lean": "afd141a840d998f0b2394876ed026dd86ab8541438bbcc290db5f9f04442c7cf",
+    "FrameObstruction.lean": "0c485f0f85acba7727441fec1f73cb76a53029ae5a0eabbca961666a2a688ca5",
+    "IntervalReal.lean": "ce889c1f733b6d57b84640f4d35c03cf9ef1ac534d521eff0775f0661bdab03f",
+    "SevenInterval.lean": "0a2b266497c115f0071cf1ac34784a978e4070650afe5a717251eb2e26113512",
+    "SevenObjective.lean": "5e8878aac887f6cdc2741f5122a1b6b8f1221668cc95d014530615fe0d8d947f",
+    "SevenBridge.lean": "c9b617614b9803ccad8bbc8098b835ec0d66f5c7b605604a882c10c4699b42dc",
+    "FrameResolvent.lean": "0d41648105d0b929320c5a3b5fb3029691608044cbd3a588dc6a1804f2e38e6b"
+  },
+  "axioms": "#[propext, Quot.sound, Classical.choice]",
+  "publicStatements": [
+    [
+      "ContactBridge",
+      "ContactOrbit.Bridge.noContact_iff",
+      "∀ {K W : Type} [inst : Mul K] [inst_1 : OfNat K 1] [inst_2 : Add K] [inst_3 : Neg K] [inst_4 : DecidableEq K]\n  [inst_5 : LE W] [inst_6 : Mul W] [inst_7 : OfNat W 1] (F : ContactOrbit.TraceField K W) (e : K → ℂ),\n  e 1 = 1 →\n    (∀ (x y : K), e (x * y) = e x * e y) →\n      (∀ (x y : K), e x = e y → x = y) →\n        ∀ (order : ℕ) (q θ : ℝ) (S : ℕ → Prop),\n          ∀ start ≤ 1,\n            (∀ (k : ℕ), S k ↔ start ≤ k) →\n              ∀ (rows : List (ContactOrbit.TraceField.Row K)),\n                (∀ r ∈ rows,\n                    ‖e r.z‖ = 1 ∧\n                      e r.d = Polynomial.eval (e r.z) (Gain.D order q) ∧\n                        e r.b = Polynomial.eval (e r.z) (Gain.B order q θ)) →\n                  (∀ (z : ℂ),\n                      ‖z‖ = 1 →\n                        ‖Polynomial.eval z (Gain.D order q)‖ = ‖Polynomial.eval z (Gain.B order q θ)‖ →\n                          ∃ r ∈ rows, e r.z = z) →\n                    (F.accepts start rows = Bool.true ↔ Gain.NoContact order q θ S)"
+    ],
+    [
+      "ContactBridge",
+      "Gain.NoContact.eq_1",
+      "∀ (n : ℕ) (q θ : ℝ) (S : ℕ → Prop),\n  Gain.NoContact n q θ S =\n    ∀ (ν : ℕ), S ν → ∀ (z : ℂ), ‖z‖ = 1 → z ^ ν * Polynomial.eval z (Gain.D n q) ≠ Polynomial.eval z (Gain.B n q θ)"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.Realization.cmd.eq_1",
+      "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X),\n  f.cmd = f.sys.trace (PhaseMass.Shared.Frame.clock H) fun t x a => (f.hold t) (x, a)"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.Realization.command_bounds",
+      "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X),\n  0 < H → (∀ s < 0, f.cmd (FrameCore.pulse 0) s = 0) ∧ ∃ M, ∀ s ≥ 0, |f.cmd (FrameCore.pulse 0) s| ≤ M"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.Realization.free_stable",
+      "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X), f.sys.Stable fun x => ‖x‖"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.Realization.linear_frames",
+      "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X) (c : PhaseMass.Shared),\n  0 < H → (∀ (e : ℕ → ℝ), c.out 0 e = f.out e) → c.LinearFrames H (f.out (FrameCore.pulse 0))"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.Realization.measurable_cmd",
+      "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X) (e : ℕ → ℝ), Measurable (f.cmd e)"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.Realization.mk.inj",
+      "∀ {H : ℝ} {X : Type u_2} {inst : NormedAddCommGroup X} {inst_1 : NormedSpace ℝ X} {next : X × ℝ →ₗ[ℝ] X}\n  {obs hold : ℝ → X × ℝ →ₗ[ℝ] ℝ}\n  {stable : ∀ (x : X), ∃ C q, 0 < q ∧ q < 1 ∧ ∀ (k : ℕ), ‖(fun z => next (z, 0))^[k] x‖ ≤ C * q ^ k}\n  {sensorBound : ∀ t ∈ Set.Ico 0 H, ∃ B, 0 ≤ B ∧ ∀ (x : X), |(obs t) (x, 0)| ≤ B * ‖x‖}\n  {holdBound : ∃ B, 0 ≤ B ∧ ∀ t ∈ Set.Ico 0 H, ∀ (x : X) (a : ℝ), |(hold t) (x, a)| ≤ B * (‖x‖ + |a|)}\n  {holdMeasurable : ∀ (x : X) (a : ℝ), Measurable fun t => (hold t) (x, a)} {next_1 : X × ℝ →ₗ[ℝ] X}\n  {obs_1 hold_1 : ℝ → X × ℝ →ₗ[ℝ] ℝ}\n  {stable_1 : ∀ (x : X), ∃ C q, 0 < q ∧ q < 1 ∧ ∀ (k : ℕ), ‖(fun z => next_1 (z, 0))^[k] x‖ ≤ C * q ^ k}\n  {sensorBound_1 : ∀ t ∈ Set.Ico 0 H, ∃ B, 0 ≤ B ∧ ∀ (x : X), |(obs_1 t) (x, 0)| ≤ B * ‖x‖}\n  {holdBound_1 : ∃ B, 0 ≤ B ∧ ∀ t ∈ Set.Ico 0 H, ∀ (x : X) (a : ℝ), |(hold_1 t) (x, a)| ≤ B * (‖x‖ + |a|)}\n  {holdMeasurable_1 : ∀ (x : X) (a : ℝ), Measurable fun t => (hold_1 t) (x, a)},\n  { next := next, obs := obs, hold := hold, stable := stable, sensorBound := sensorBound, holdBound := holdBound,\n        holdMeasurable := holdMeasurable } =\n      { next := next_1, obs := obs_1, hold := hold_1, stable := stable_1, sensorBound := sensorBound_1,\n        holdBound := holdBound_1, holdMeasurable := holdMeasurable_1 } →\n    next = next_1 ∧ obs = obs_1 ∧ hold = hold_1"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.Realization.mk.injEq",
+      "∀ {H : ℝ} {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (next : X × ℝ →ₗ[ℝ] X)\n  (obs hold : ℝ → X × ℝ →ₗ[ℝ] ℝ)\n  (stable : ∀ (x : X), ∃ C q, 0 < q ∧ q < 1 ∧ ∀ (k : ℕ), ‖(fun z => next (z, 0))^[k] x‖ ≤ C * q ^ k)\n  (sensorBound : ∀ t ∈ Set.Ico 0 H, ∃ B, 0 ≤ B ∧ ∀ (x : X), |(obs t) (x, 0)| ≤ B * ‖x‖)\n  (holdBound : ∃ B, 0 ≤ B ∧ ∀ t ∈ Set.Ico 0 H, ∀ (x : X) (a : ℝ), |(hold t) (x, a)| ≤ B * (‖x‖ + |a|))\n  (holdMeasurable : ∀ (x : X) (a : ℝ), Measurable fun t => (hold t) (x, a)) (next_1 : X × ℝ →ₗ[ℝ] X)\n  (obs_1 hold_1 : ℝ → X × ℝ →ₗ[ℝ] ℝ)\n  (stable_1 : ∀ (x : X), ∃ C q, 0 < q ∧ q < 1 ∧ ∀ (k : ℕ), ‖(fun z => next_1 (z, 0))^[k] x‖ ≤ C * q ^ k)\n  (sensorBound_1 : ∀ t ∈ Set.Ico 0 H, ∃ B, 0 ≤ B ∧ ∀ (x : X), |(obs_1 t) (x, 0)| ≤ B * ‖x‖)\n  (holdBound_1 : ∃ B, 0 ≤ B ∧ ∀ t ∈ Set.Ico 0 H, ∀ (x : X) (a : ℝ), |(hold_1 t) (x, a)| ≤ B * (‖x‖ + |a|))\n  (holdMeasurable_1 : ∀ (x : X) (a : ℝ), Measurable fun t => (hold_1 t) (x, a)),\n  ({ next := next, obs := obs, hold := hold, stable := stable, sensorBound := sensorBound, holdBound := holdBound,\n        holdMeasurable := holdMeasurable } =\n      { next := next_1, obs := obs_1, hold := hold_1, stable := stable_1, sensorBound := sensorBound_1,\n        holdBound := holdBound_1, holdMeasurable := holdMeasurable_1 }) =\n    (next = next_1 ∧ obs = obs_1 ∧ hold = hold_1)"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.Realization.mk.sizeOf_spec",
+      "∀ {H : ℝ} {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : SizeOf X]\n  (next : X × ℝ →ₗ[ℝ] X) (obs hold : ℝ → X × ℝ →ₗ[ℝ] ℝ)\n  (stable : ∀ (x : X), ∃ C q, 0 < q ∧ q < 1 ∧ ∀ (k : ℕ), ‖(fun z => next (z, 0))^[k] x‖ ≤ C * q ^ k)\n  (sensorBound : ∀ t ∈ Set.Ico 0 H, ∃ B, 0 ≤ B ∧ ∀ (x : X), |(obs t) (x, 0)| ≤ B * ‖x‖)\n  (holdBound : ∃ B, 0 ≤ B ∧ ∀ t ∈ Set.Ico 0 H, ∀ (x : X) (a : ℝ), |(hold t) (x, a)| ≤ B * (‖x‖ + |a|))\n  (holdMeasurable : ∀ (x : X) (a : ℝ), Measurable fun t => (hold t) (x, a)),\n  SizeOf.sizeOf\n      { next := next, obs := obs, hold := hold, stable := stable, sensorBound := sensorBound, holdBound := holdBound,\n        holdMeasurable := holdMeasurable } =\n    1 + SizeOf.sizeOf next + SizeOf.sizeOf holdBound"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.bounds",
+      "FrameCore.Bounds ℝ"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.clock.eq_1",
+      "∀ (H s : ℝ), PhaseMass.Shared.Frame.clock H s = if 0 ≤ s then Option.some (s - ↑⌊s / H⌋₊ * H, ⌊s / H⌋₊) else Option.none"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.clock_at",
+      "∀ {H : ℝ}, 0 < H → ∀ t ∈ Set.Ico 0 H, ∀ (k : ℕ), PhaseMass.Shared.Frame.clock H (t + ↑k * H) = Option.some (t, k)"
+    ],
+    [
+      "FrameBridge",
+      "PhaseMass.Shared.Frame.clock_phase",
+      "∀ {H : ℝ}, 0 < H → ∀ {s : ℝ}, 0 ≤ s → s - ↑⌊s / H⌋₊ * H ∈ Set.Ico 0 H"
+    ],
+    [
+      "FrameObstruction",
+      "PhaseMass.Shared.Frame.Realization.nonattainment",
+      "∀ {X : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X) (c : PhaseMass.Shared),\n  0 < H →\n    (∀ (e : ℕ → ℝ), c.out 0 e = f.out e) →\n      ∀ {n : ℕ} {A J : FrameComplete.Matrix ℝ} {B C : FrameComplete.Vector ℝ} {a : ℝ} (P : FrameComplete.Motion n A B),\n        FrameComplete.PositiveZero n A B C a J →\n          (∀ (t : ℝ), 0 ≤ t → f.out (FrameCore.pulse 0) t = P.output C t) →\n            ∀ (W : X → ℝ) {K : ℝ},\n              0 ≤ K →\n                (∀ (x : X), |W x| ≤ K * ‖x‖) →\n                  (∀ (k : ℕ),\n                      P.output (FrameComplete.pull C J n) (0 + ↑k * H) = W (f.sys.state (FrameCore.pulse 0) k)) →\n                    BddAbove c.costs → 1 < c.worst"
+    ],
+    [
+      "FrameObstruction",
+      "PhaseMass.Shared.Frame.Realization.obstruction",
+      "∀ {X : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X) (c : PhaseMass.Shared),\n  0 < H →\n    (∀ (e : ℕ → ℝ), c.out 0 e = f.out e) →\n      ∀ {n : ℕ} {A J : FrameComplete.Matrix ℝ} {B C : FrameComplete.Vector ℝ} {a : ℝ} (P : FrameComplete.Motion n A B),\n        FrameComplete.PositiveZero n A B C a J →\n          (∀ (t : ℝ), 0 ≤ t → f.out (FrameCore.pulse 0) t = P.output C t) →\n            ∀ (W : X → ℝ) {K : ℝ},\n              0 ≤ K →\n                (∀ (x : X), |W x| ≤ K * ‖x‖) →\n                  (∀ (k : ℕ),\n                      P.output (FrameComplete.pull C J n) (0 + ↑k * H) = W (f.sys.state (FrameCore.pulse 0) k)) →\n                    ∃ e, (∀ (i : ℕ), |e i| = 1) ∧ (∃ m, 0 < m ∧ ∀ (i : ℕ), e (i + m) = e i) ∧ 1 < c.error 0 0 e"
+    ],
+    [
+      "FrameResolvent",
+      "FrameComplete.Motion.output.eq_1",
+      "∀ {R : Type} [inst : NatCast R] [inst_1 : LE R] [inst_2 : LT R] [inst_3 : Add R] [inst_4 : Sub R] [inst_5 : Mul R]\n  [inst_6 : Div R] [inst_7 : Seven.RealModel.Field R] [inst_8 : Seven.RealModel.Complete R] {n : ℕ}\n  {A : FrameComplete.Matrix R} {B : FrameComplete.Vector R} (P : FrameComplete.Motion n A B)\n  (w : FrameComplete.Vector R) (t : R), P.output w t = FrameComplete.dot w (P.x t) n"
+    ],
+    [
+      "FrameResolvent",
+      "PhaseMass.Shared.Frame.Realization.matrix_obstruction",
+      "∀ {n : ℕ} {X : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X) (c : PhaseMass.Shared),\n  0 < H →\n    (∀ (e : ℕ → ℝ), c.out 0 e = f.out e) →\n      ∀ (A : Matrix (Fin n) (Fin n) ℝ) (B C : Fin n → ℝ) {s : ℝ},\n        0 < s →\n          IsUnit (s • 1 - A).det →\n            C ⬝ᵥ (s • 1 - A)⁻¹.mulVec B = 0 →\n              ∀ (P : FrameComplete.Motion n (PhaseMass.Shared.Frame.extMat A) (PhaseMass.Shared.Frame.extVec B)),\n                (∀ (t : ℝ), 0 ≤ t → f.out (FrameCore.pulse 0) t = C ⬝ᵥ PhaseMass.Shared.Frame.trim n (P.x t)) →\n                  ∀ (pr : X →L[ℝ] Fin n → ℝ),\n                    (∀ (k : ℕ), PhaseMass.Shared.Frame.trim n (P.x (↑k * H)) = pr (f.sys.state (FrameCore.pulse 0) k)) →\n                      ∃ e, (∀ (i : ℕ), |e i| = 1) ∧ (∃ m, 0 < m ∧ ∀ (i : ℕ), e (i + m) = e i) ∧ 1 < c.error 0 0 e"
+    ],
+    [
+      "FrameResolvent",
+      "PhaseMass.Shared.Frame.dot_real",
+      "∀ (u v : ℕ → ℝ) (k : ℕ), FrameComplete.dot u v k = PhaseMass.Shared.Frame.trim k u ⬝ᵥ PhaseMass.Shared.Frame.trim k v"
+    ],
+    [
+      "FrameResolvent",
+      "PhaseMass.Shared.Frame.extMat.eq_1",
+      "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (i : ℕ),\n  PhaseMass.Shared.Frame.extMat A i = if h : i < n then PhaseMass.Shared.Frame.extVec (A ⟨i, h⟩) else fun x => 0"
+    ],
+    [
+      "FrameResolvent",
+      "PhaseMass.Shared.Frame.extVec.eq_1",
+      "∀ {n : ℕ} (x : Fin n → ℝ) (i : ℕ), PhaseMass.Shared.Frame.extVec x i = if h : i < n then x ⟨i, h⟩ else 0"
+    ],
+    [
+      "FrameResolvent",
+      "PhaseMass.Shared.Frame.mv",
+      "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (v : ℕ → ℝ),\n  PhaseMass.Shared.Frame.trim n (FrameComplete.mat (PhaseMass.Shared.Frame.extMat A) n v) =\n    A.mulVec (PhaseMass.Shared.Frame.trim n v)"
+    ],
+    [
+      "FrameResolvent",
+      "PhaseMass.Shared.Frame.positive_zero",
+      "∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (B C : Fin n → ℝ) {s : ℝ},\n  0 < s →\n    IsUnit (s • 1 - A).det →\n      C ⬝ᵥ (s • 1 - A)⁻¹.mulVec B = 0 →\n        FrameComplete.PositiveZero n (PhaseMass.Shared.Frame.extMat A) (PhaseMass.Shared.Frame.extVec B)\n          (PhaseMass.Shared.Frame.extVec C) s (PhaseMass.Shared.Frame.extMat (s • 1 - A)⁻¹)"
+    ],
+    [
+      "FrameResolvent",
+      "PhaseMass.Shared.Frame.trim.eq_1",
+      "∀ (n : ℕ) (x : ℕ → ℝ) (i : Fin n), PhaseMass.Shared.Frame.trim n x i = x ↑i"
+    ],
+    [
+      "FrameResolvent",
+      "PhaseMass.Shared.Frame.trim_vec",
+      "∀ {n : ℕ} (x : Fin n → ℝ), PhaseMass.Shared.Frame.trim n (PhaseMass.Shared.Frame.extVec x) = x"
+    ],
+    [
+      "FrameSign",
+      "PhaseMass.Shared.Frame.Realization.periodic_of_negative",
+      "∀ {X : Type} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {H : ℝ}\n  (f : PhaseMass.Shared.Frame.Realization H X) (c : PhaseMass.Shared),\n  0 < H →\n    (∀ (e : ℕ → ℝ), c.out 0 e = f.out e) →\n      (∃ t, 0 ≤ t ∧ f.out (FrameCore.pulse 0) t < 0) →\n        ∃ e, (∀ (i : ℕ), |e i| = 1) ∧ (∃ m, 0 < m ∧ ∀ (i : ℕ), e (i + m) = e i) ∧ 1 < c.error 0 0 e"
+    ],
+    [
+      "FrameSign",
+      "PhaseMass.Shared.Frame.stamp_limit",
+      "∀ {H : ℝ}, 0 < H → ∀ (t : ℝ), Filter.Tendsto (fun k => t + ↑k * H) Filter.atTop Filter.atTop"
+    ],
+    [
+      "IntervalReal",
+      "IntervalBrake.brake_at.eq_1",
+      "∀ {R : Type} [inst : Zero R] [inst_1 : Add R] [inst_2 : Neg R] [inst_3 : LE R] [inst_4 : OfNat R 1] [inst_5 : Mul R]\n  (r : R) (k : ℕ),\n  IntervalBrake.brake_at r k =\n    (r ≤ IntervalScalar.number R k ∧\n      IntervalGeometry.scale 6 (r * r) ≤ (IntervalScalar.number R k + -r) * (IntervalScalar.number R k + -r))"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.all_tests",
+      "∀ (r s : ℝ) (m : ℕ), ExactClock.test 1 (r ^ 2) (r / 2) s m ↔ ∀ (i : ℕ), 1 ≤ i → i ≤ m → IntervalReal.test r s m i"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.brake_ceil",
+      "∀ (r : ℝ), 0 ≤ r → ∀ (j : ℕ), IntervalBrake.brake_at r j ↔ ⌈(1 + √6) * r⌉₊ ≤ j"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.clock_arch",
+      "IntervalBrake.Archimedean ℝ"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.corollary9_3",
+      "∀ (r : ℝ),\n  0 < r →\n    let k := ⌈(1 + √6) * r⌉₊;\n    ∃ L,\n      Max.max 3 k ≤ L ∧\n        L ≤ k + 2 ∧\n          (∀ (T : ℝ), ClockRest.meets r T ↔ ↑L ≤ T) ∧\n            (∀ (m : ℕ), L ≤ m + 1 ↔ 2 ≤ m ∧ ∃ s, |s| ≤ 1 ∧ ∀ (i : ℕ), 1 ≤ i → i ≤ m → IntervalReal.test r s m i) ∧\n              ∀ (i : ℕ), 1 ≤ i → i ≤ k + 1 → IntervalReal.test r 0 (k + 1) i"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.deadline",
+      "∀ (r : ℝ),\n  0 < r →\n    ∃ k L,\n      IntervalBrake.brake_at r k ∧\n        (∀ (j : ℕ), IntervalBrake.brake_at r j → k ≤ j) ∧\n          k ≤ L ∧ L ≤ k + 2 ∧ 3 ≤ L ∧ ∀ (T : ℝ), ClockRest.meets r T ↔ ↑L ≤ T"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.exact_deadline",
+      "∀ (p q : ℕ), 1 ≤ p → 1 ≤ q → ∀ (T : ℝ), ClockRest.meets (↑p / ↑q) T ↔ ↑(ClockTwo.minimum p q) ≤ T"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.ordinary",
+      "IntervalScalar.Ordinary ℝ"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.policy_iff",
+      "∀ (r : ℝ),\n  0 < r →\n    ∀ (m : ℕ),\n      ExactClock.Policy 1 (r ^ 2) (r / 2) m ↔\n        2 ≤ m ∧ ∃ s, |s| ≤ 1 ∧ ∀ (i : ℕ), 1 ≤ i → i ≤ m → IntervalReal.test r s m i"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.scalar",
+      "∀ (n : ℕ) (x : ℝ), IntervalGeometry.scale n x = ↑n * x"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.sharp",
+      "⌈(1 + √6) * (23 / 20)⌉₊ = 4 ∧ ∀ (T : ℝ), ClockRest.meets (23 / 20) T ↔ 6 ≤ T"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.silent",
+      "∀ {r : ℝ}, 0 < r → ∀ (i : ℕ), IntervalReal.test r 0 (⌈(1 + √6) * r⌉₊ + 1) i"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.six",
+      "∀ (m : ℕ), ExactClock.Policy 1 ((23 / 20) ^ 2) (23 / 20 / 2) m ↔ 6 ≤ m + 1"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.strip_length",
+      "∀ (m i : ℕ), 1 ≤ i → i ≤ m → IntervalGeometry.Bound 1 m i = (↑i * (↑i - 1) + (↑m - ↑i) * (↑m - ↑i + 1)) / 2"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.suffix",
+      "∀ (x v s : ℝ) (m : ℕ),\n  ExactClock.CanFinish 1 x (v / 2) s m ↔\n    ∃ a,\n      (∀ (j : ℕ), 1 ≤ j → j ≤ m → |a j| ≤ 1) ∧\n        s + ∑ j ∈ Finset.range m, a (j + 1) = -v ∧ ∑ j ∈ Finset.range m, (↑j + 1) * a (j + 1) = x + v / 2"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.sum_range",
+      "∀ (a : ℕ → ℝ) (m : ℕ), IntervalGeometry.sum a m = ∑ j ∈ Finset.range m, a (j + 1)"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.test.eq_1",
+      "∀ (r s : ℝ) (m i : ℕ),\n  IntervalReal.test r s m i = (|r ^ 2 + ↑i * s| + (↑i + 1 / 2) * r ≤ (↑i * (↑i - 1) + (↑m - ↑i) * (↑m - ↑i + 1)) / 2)"
+    ],
+    [
+      "IntervalReal",
+      "IntervalReal.triangular",
+      "∀ (m : ℕ), ↑(IntervalGeometry.tri m) = ↑m * (↑m + 1) / 2"
+    ],
+    [
+      "MathlibReal",
+      "Predictors.realComplete",
+      "Seven.RealModel.Complete ℝ"
+    ],
+    [
+      "MathlibReal",
+      "Predictors.realField",
+      "Seven.RealModel.Field ℝ"
+    ],
+    [
+      "SevenBridge",
+      "Seven.Row.lower.eq_1",
+      "∀ (r : Seven.Row), r.lower = { n := 2 * r.printed - 1, d := 2000000000000, ok := Seven.Row.lower._proof_1 }"
+    ],
+    [
+      "SevenBridge",
+      "Seven.Row.upper.eq_1",
+      "∀ (r : Seven.Row), r.upper = { n := 2 * r.printed + 1, d := 2000000000000, ok := Seven.Row.lower._proof_1 }"
+    ],
+    [
+      "SevenBridge",
+      "Seven.exact_table",
+      "∀ {r : Seven.Row},\n  r ∈ Seven.cases →\n    ∃ v,\n      FullRangeFinal.Settled v 7 1 4 ∧\n        Direction.Best v 7 1 4 (↑r.wait) (Seven.value r.weight) ∧\n          Seven.value r.lower < GreedyReal.cost v 7 4 1 (↑r.wait) (Seven.value r.weight) ∧\n            GreedyReal.cost v 7 4 1 (↑r.wait) (Seven.value r.weight) < Seven.value r.upper ∧\n              GreedyReal.cost v 7 4 1 (↑r.wait) (Seven.value r.weight) < Seven.value r.mono"
+    ],
+    [
+      "SevenBridge",
+      "Seven.row10.eq_1",
+      "Seven.row10 =\n  { wait := 2, weight := { n := 3, d := 1, ok := Seven.row01._proof_5 }, first := Bool.true,\n    time :=\n      { l := { n := 546068185463994122311, d := 10000000000000000000000, ok := Seven.row01._proof_3 },\n        u := { n := 273034092731997061157, d := 5000000000000000000000, ok := Seven.row01._proof_4 } },\n    mono := { n := 304, d := 1, ok := Seven.row01._proof_5 }, printed := 303999999986769 }"
+    ],
+    [
+      "SevenBridge",
+      "Seven.value.eq_1",
+      "∀ (q : Seven.Q), Seven.value q = ↑q.n / ↑q.d"
+    ],
+    [
+      "SevenBridge",
+      "Seven.wait_two",
+      "∃ v,\n  FullRangeFinal.Settled v 7 1 4 ∧\n    Direction.Best v 7 1 4 2 3 ∧\n      607999999973537 / 2000000000000 < GreedyReal.cost v 7 4 1 2 3 ∧\n        GreedyReal.cost v 7 4 1 2 3 < 607999999973539 / 2000000000000 ∧ GreedyReal.cost v 7 4 1 2 3 < 304"
+    ],
+    [
+      "SevenInterval",
+      "Seven.Intervals.abs_cast",
+      "∀ (x : ℝ), Seven.RealModel.Physical.abs x = |x|"
+    ],
+    [
+      "SevenInterval",
+      "Seven.Intervals.estimate",
+      "∀ {g : ℝ → ℝ},\n  Continuous g →\n    ∀ {m t z u : ℝ},\n      (∀ x ∈ Set.Icc 0 1, ∀ y ∈ Set.Icc 0 1, Dist.dist x y ≤ m → Dist.dist |g x| |g y| ≤ u) →\n        Seven.RealModel.AbArea.Tagged g m t z → |(∫ (x : ℝ) in 0 ..t, |g x|) - z| ≤ u * t"
+    ],
+    [
+      "SevenInterval",
+      "Seven.Intervals.integral",
+      "∀ {g : ℝ → ℝ}, Continuous g → Seven.RealModel.AbArea.AbsoluteIntegral g (∫ (x : ℝ) in 0 ..1, |g x|)"
+    ],
+    [
+      "SevenObjective",
+      "GreedyReal.commandArea.eq_1",
+      "∀ (v : ℕ → ℝ) (N : ℕ) (H : ℝ),\n  GreedyReal.commandArea v N H = ∑ i ∈ Finset.range N, ∫ (_t : ℝ) in 0 ..H, |GreedyReal.force v H i|"
+    ],
+    [
+      "SevenObjective",
+      "GreedyReal.cost.eq_1",
+      "∀ (v : ℕ → ℝ) (N : ℕ) (x H w α : ℝ),\n  GreedyReal.cost v N x H w α = GreedyReal.errorArea v N x H w ^ 2 + α * GreedyReal.commandArea v N H ^ 2"
+    ],
+    [
+      "SevenObjective",
+      "GreedyReal.errorArea.eq_1",
+      "∀ (v : ℕ → ℝ) (N : ℕ) (x H w : ℝ),\n  GreedyReal.errorArea v N x H w =\n    (∫ (_t : ℝ) in 0 ..w, |x|) + ∑ i ∈ Finset.range N, ∫ (t : ℝ) in 0 ..H, |GreedyReal.path v x H i t|"
+    ],
+    [
+      "SevenObjective",
+      "GreedyReal.force.eq_1",
+      "∀ (v : ℕ → ℝ) (H : ℝ) (i : ℕ), GreedyReal.force v H i = (v i - v (i + 1)) / H"
+    ],
+    [
+      "SevenObjective",
+      "GreedyReal.path.eq_1",
+      "∀ (v : ℕ → ℝ) (x H : ℝ) (i : ℕ) (t : ℝ),\n  GreedyReal.path v x H i t = GreedyReal.position v x H i - v i * t - (v (i + 1) - v i) / (2 * H) * t ^ 2"
+    ],
+    [
+      "SevenObjective",
+      "GreedyReal.position.eq_1",
+      "∀ (v : ℕ → ℝ) (x H : ℝ) (i : ℕ), GreedyReal.position v x H i = x - H * (GreedyReal.pref v i + v i / 2)"
+    ],
+    [
+      "SevenObjective",
+      "GreedyReal.pref.eq_1",
+      "∀ (v : ℕ → ℝ) (N : ℕ), GreedyReal.pref v N = ∑ i ∈ Finset.range N, v i"
+    ],
+    [
+      "SevenObjective",
+      "Seven.Intervals.paths",
+      "∀ (v : ℕ → ℝ) (i : ℕ), Seven.RealModel.Physical.path v i = GreedyReal.path v 4 1 i"
+    ],
+    [
+      "SevenObjective",
+      "Seven.Intervals.pref",
+      "∀ (v : ℕ → ℝ) (N : ℕ), Seven.RealModel.prefixSum v N = GreedyReal.pref v N"
+    ],
+    [
+      "SevenObjective",
+      "Seven.Intervals.price",
+      "∀ (v : ℕ → ℝ) (N : ℕ) (w l : ℝ), Seven.RealModel.Physical.cost v N w l = GreedyReal.cost v N 4 1 w l"
+    ],
+    [
+      "SevenObjective",
+      "Seven.Intervals.settled",
+      "∀ (v : ℕ → ℝ) (N : ℕ), Seven.RealModel.Physical.Admissible v N ↔ FullRangeFinal.Settled v N 1 4"
+    ],
+    [
+      "SevenObjective",
+      "Seven.RealModel.score.eq_1",
+      "∀ {R : Type} [inst : Add R] [inst_1 : Mul R] (l e v : R), Seven.RealModel.score l e v = e * e + l * (v * v)"
+    ],
+    [
+      "SharedPort",
+      "PhaseMass.Shared.mk.inj",
+      "∀ {out : (ℕ → ℝ) → (ℕ → ℝ) → ℝ → ℝ}\n  {tracks : ∀ (a : ℕ → ℝ), PhaseMass.Ages a → ∀ (r : ℝ), Filter.Tendsto (out a fun x => r) Filter.atTop (nhds r)}\n  {bounded :\n    ∀ (a : ℕ → ℝ),\n      PhaseMass.Ages a →\n        ∀ (r : ℝ) (e : ℕ → ℝ),\n          PhaseMass.UnitError e →\n            Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun t => |out a (fun i => r + e i) t - r|}\n  {out_1 : (ℕ → ℝ) → (ℕ → ℝ) → ℝ → ℝ}\n  {tracks_1 : ∀ (a : ℕ → ℝ), PhaseMass.Ages a → ∀ (r : ℝ), Filter.Tendsto (out_1 a fun x => r) Filter.atTop (nhds r)}\n  {bounded_1 :\n    ∀ (a : ℕ → ℝ),\n      PhaseMass.Ages a →\n        ∀ (r : ℝ) (e : ℕ → ℝ),\n          PhaseMass.UnitError e →\n            Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun t => |out_1 a (fun i => r + e i) t - r|},\n  { out := out, tracks := tracks, bounded := bounded } = { out := out_1, tracks := tracks_1, bounded := bounded_1 } →\n    out = out_1"
+    ],
+    [
+      "SharedPort",
+      "PhaseMass.Shared.mk.injEq",
+      "∀ (out : (ℕ → ℝ) → (ℕ → ℝ) → ℝ → ℝ)\n  (tracks : ∀ (a : ℕ → ℝ), PhaseMass.Ages a → ∀ (r : ℝ), Filter.Tendsto (out a fun x => r) Filter.atTop (nhds r))\n  (bounded :\n    ∀ (a : ℕ → ℝ),\n      PhaseMass.Ages a →\n        ∀ (r : ℝ) (e : ℕ → ℝ),\n          PhaseMass.UnitError e →\n            Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun t => |out a (fun i => r + e i) t - r|)\n  (out_1 : (ℕ → ℝ) → (ℕ → ℝ) → ℝ → ℝ)\n  (tracks_1 : ∀ (a : ℕ → ℝ), PhaseMass.Ages a → ∀ (r : ℝ), Filter.Tendsto (out_1 a fun x => r) Filter.atTop (nhds r))\n  (bounded_1 :\n    ∀ (a : ℕ → ℝ),\n      PhaseMass.Ages a →\n        ∀ (r : ℝ) (e : ℕ → ℝ),\n          PhaseMass.UnitError e →\n            Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun t => |out_1 a (fun i => r + e i) t - r|),\n  ({ out := out, tracks := tracks, bounded := bounded } = { out := out_1, tracks := tracks_1, bounded := bounded_1 }) =\n    (out = out_1)"
+    ],
+    [
+      "SharedPort",
+      "PhaseMass.Shared.mk.sizeOf_spec",
+      "∀ (out : (ℕ → ℝ) → (ℕ → ℝ) → ℝ → ℝ)\n  (tracks : ∀ (a : ℕ → ℝ), PhaseMass.Ages a → ∀ (r : ℝ), Filter.Tendsto (out a fun x => r) Filter.atTop (nhds r))\n  (bounded :\n    ∀ (a : ℕ → ℝ),\n      PhaseMass.Ages a →\n        ∀ (r : ℝ) (e : ℕ → ℝ),\n          PhaseMass.UnitError e →\n            Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun t => |out a (fun i => r + e i) t - r|),\n  SizeOf.sizeOf { out := out, tracks := tracks, bounded := bounded } = 1"
+    ],
+    [
+      "SharedPort",
+      "PhaseMass.zeroAges",
+      "PhaseMass.Ages 0"
+    ]
+  ]
+}

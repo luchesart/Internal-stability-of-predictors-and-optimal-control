@@ -1,0 +1,4 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+R8CostPrice.lean SHA256 ce115251f07088e2be765fa8e12719ba8ff0369490552b82c16f0767636d1210
+'Steer.Schedule.Price.Concrete.theorem11_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

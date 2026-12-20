@@ -1,0 +1,4 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+FrameSign.lean SHA256 afd141a840d998f0b2394876ed026dd86ab8541438bbcc290db5f9f04442c7cf
+'PhaseMass.Shared.Frame.Realization.periodic_of_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

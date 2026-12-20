@@ -1,0 +1,4 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+SevenInterval.lean SHA256 0a2b266497c115f0071cf1ac34784a978e4070650afe5a717251eb2e26113512
+'Seven.Intervals.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0

@@ -1,0 +1,30 @@
+import PriceSupremum
+import R8CostPrice
+import Lean.Elab.BuiltinEvalCommand
+import Lean.Util.CollectAxioms
+open Lean
+set_option pp.proofs false
+set_option pp.fullNames true
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+run_meta do
+  let env ← getEnv
+  let localModules : Std.HashSet String := Std.HashSet.ofList ["PriceSupremum", "R8CostPrice"]
+  let mut st : CollectAxioms.State := {}
+  for modName in env.header.moduleNames, modData in env.header.moduleData do
+    let m := modName.toString
+    if !localModules.contains m then continue
+    for ci in modData.constants do
+      if let .axiomInfo _ := ci then
+        if !ci.isUnsafe && !ci.name.isInternal then throwError "Local axiom {ci.name}"
+      let .thmInfo _ := ci | continue
+      let (_,updated) := ((CollectAxioms.collect ci.name).run env).run st
+      st := updated
+      if ci.name.isInternal || isPrivateName ci.name || env.isProjectionFn ci.name then continue
+      if m != "PriceSupremum" && m != "R8CostPrice" then continue
+      let typ ← Meta.ppExpr ci.type
+      IO.println ("INDEX " ++ (Json.compress (toJson [m,ci.name.toString,toString typ])))
+  for ax in st.axioms do
+    unless (["propext","Classical.choice","Quot.sound"] : List String).contains ax.toString do
+      throwError "Unexpected axiom: {ax}"
+  IO.println ("CHECKED " ++ toString st.axioms)
