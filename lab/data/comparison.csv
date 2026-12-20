@@ -1,0 +1,5 @@
+schedule,cap,final_stage_index,last_stage_start,waiting_ticks,hold_length,rejected_blocks,position_before_last_sweep,velocity_before_last_sweep,plant_rest,channel_clear,next_reading,peak_abs_u,peak_abs_y,time_of_peak_abs_y
+successive,unrestricted,3,33,3,1,0,-84775/16384,0,47,99/2,54,152595/8192,3229353/135808,17242/1061
+geometric,unrestricted,2,22,6,1,0,-5935/4096,0,42,89/2,62,4511/512,1628/133,830/133
+scaled,100,3,35,8,8,0,15/32,0,75,155/2,91,383/64,8554/383,4341/383
+scaled,1/8,9,2555,512,512,8,-5,0,5115,10235/2,6139,2423/32768,9958645/2423,5015725/2423

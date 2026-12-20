@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical laboratory · Predictors and optimal control</title><link rel="stylesheet" href="lab.css"></head><body>
+<header><div class="wrap"><div class="mast"><div class="over">Predictors and optimal control · L. P. Tomov</div><h1>Numerical laboratory</h1></div>
+<a class="pill cta" href="../Lean/Paper/Predictors_arXiv_v2.pdf">Read the paper</a></div></header>
+<div class="jump"><div class="wrap"><a href="../index.html">← Map</a><a href="#experiment">Topics</a><a class="desktop" href="predictors.html">Predictor signals</a><a class="desktop" href="control.html#sim/1">Simulate</a><a class="desktop" href="#experiment/data">Files</a><select aria-label="Choose an experiment" id="choose"><option value="">All experiments</option><optgroup label="Predictor design"><option value="ages">Periodic error</option><option value="gate">Gain threshold</option><option value="sweep">Five-phase return</option><option value="uniform">Time constant</option></optgroup><optgroup label="Motion and memory"><option value="schedules">Four schedules</option><option value="clock">First command</option><option value="trace">Transient peaks</option><option value="registers">4n registers</option><option value="restart">Restart clock</option><option value="joint">Fixed pulse</option><option value="soft">Adaptive pulse</option><option value="decode">Recover the delay</option><option value="noise">Noisy readings</option></optgroup><optgroup label="Cost of waiting"><option value="bounds">Minimax bounds</option><option value="scalar">Scalar controller</option><option value="replay">Unknown delay bound</option><option value="higher">Orders 3 and 4</option><option value="total">Double integrator</option><option value="threshold">Critical weight</option><option value="all">Larger distances</option><option value="four">Two weight ranges</option><option value="signed">Seven holds</option></optgroup><optgroup label="Optimal reversals and contact"><option value="wait">One waiting hold</option><option value="oscillation">Finite or infinite?</option><option value="slope">Critical slope</option><option value="hcontact">Spline contacts</option><option value="passage">Four profiles</option><option value="peak">Maximum at 477</option></optgroup><option value="data">Data and scripts</option></select></div></div>
+<main class="wrap"><p>Choose an experiment, vary its inputs and compare the outcome with the linked result. All calculations run locally.</p>
+<div class="indexgrid"><div class="box"><h2>Predictor design</h2><div class="shelf"><a href="#experiment/ages">Periodic error</a><a href="#experiment/gate">Gain threshold</a><a href="#experiment/sweep">Five-phase return</a><a href="#experiment/uniform">Time constant</a></div></div><div class="box"><h2>Motion and memory</h2><div class="shelf"><a href="#experiment/schedules">Four schedules</a><a href="#experiment/clock">First command</a><a href="#experiment/trace">Transient peaks</a><a href="#experiment/registers">4n registers</a><a href="#experiment/restart">Restart clock</a><a href="#experiment/joint">Fixed pulse</a><a href="#experiment/soft">Adaptive pulse</a><a href="#experiment/decode">Recover the delay</a><a href="#experiment/noise">Noisy readings</a></div></div><div class="box"><h2>Cost of waiting</h2><div class="shelf"><a href="#experiment/bounds">Minimax bounds</a><a href="#experiment/scalar">Scalar controller</a><a href="#experiment/replay">Unknown delay bound</a><a href="#experiment/higher">Orders 3 and 4</a><a href="#experiment/total">Double integrator</a><a href="#experiment/threshold">Critical weight</a><a href="#experiment/all">Larger distances</a><a href="#experiment/four">Two weight ranges</a><a href="#experiment/signed">Seven holds</a></div></div><div class="box"><h2>Optimal reversals and contact</h2><div class="shelf"><a href="#experiment/wait">One waiting hold</a><a href="#experiment/oscillation">Finite or infinite?</a><a href="#experiment/slope">Critical slope</a><a href="#experiment/hcontact">Spline contacts</a><a href="#experiment/passage">Four profiles</a><a href="#experiment/peak">Maximum at 477</a></div></div><div class="box"><h2>Predictor signals</h2><div class="shelf"><a href="predictors.html#cascade">Positive cascade</a><a href="predictors.html#signed">Signed response</a><a href="predictors.html#experiment">Internal modes</a><a href="predictors.html#gain-test">Gain and delay</a><a href="predictors.html#reset">Uncapped sweeps</a></div></div>
+<div class="box"><h2>Bounded control</h2><div class="shelf"><a href="control.html#sim/1">Tight cap</a><a href="control.html#sim/2">Changing delays</a><a href="control.html#sim/3">Jitter and noise</a><a href="control.html#gain">Two-window peak</a><a href="control.html#timing">Timing and memory</a><a href="#experiment/data">Data and scripts</a></div></div></div>
+<section id="experiment"><div class="box" id="clockPanel">
+  <div class="crumb"><span>Result map</span><a href="../index.html#r=9.3">9.3</a></div><div class="tag"><a href="../index.html#r=9.3">Corollary 9.3</a> · Appendix K.1</div><div class="shelf" id="clocklinks"></div>
+  <h2>Which first command leaves time to stop?</h2>
+  <p>The delay is zero. At the first tick the controller knows the position only. The next reading reveals velocity. Set the normalized radius <i>r</i> = R₀/H. The result gives the least deadline for every state in the box.</p>
+  <p>Let <i>k</i> = ⌈(1 + √6)<i>r</i>⌉. Test <i>k</i> and then <i>k</i> + 1 holds, skipping any deadline below three holds. If both fail, <i>k</i> + 2 holds suffice with the first command zero. The calculator also displays the full interval of admissible first commands for this last case.</p>
+  <div class="shelf" aria-label="Examples of the three gaps"><button type="button" class="pill" id="g0">Gap 0 · r = 3/2</button><button type="button" class="pill" id="g1">Gap 1 · r = 1</button><button type="button" class="pill" id="g2">Gap 2 · r = 23/20</button></div>
+  <div class="shelf"><label for="crad">Radius</label><input id="crad" type="text" inputmode="text" maxlength="24" value="23/20"><button type="button" id="cgo">Compute</button><select id="csample" aria-label="Examples checked in Lean"></select></div>
+  <div id="cres" aria-live="polite"></div><p id="cwhy"></p><details><summary>Inspect the intervals</summary><div id="crows"></div></details>
+  <small>Enter a positive fraction or decimal up to 100. Calculations use exact integer comparisons. Ten presets are checked in ClockTwo.regression. The JavaScript evaluator is tested separately.</small>
+ </div>
+  <div class="box" id="slopePanel">
+   <div class="crumb"><span>Result map</span><a href="../index.html#r=11.27">11.27</a><a href="../index.html#r=11.31">11.31</a></div><h2>How does waiting change the critical slope?</h2>
+   <p>As two consecutive prices approach 1/12, the ratio of the two weight and price spacings tends to <i>L + wT</i>. The bounds below account for both rounded coefficients. They describe the limit. A particular pair of finite thresholds can have a different ratio.</p>
+   <div class="shelf">
+     <label for="slopewait">Waiting time <i>w</i></label>
+     <input id="slopewait" type="text" maxlength="24" value="0" style="width:9em">
+     <button id="slopego" type="button">Calculate bounds</button>
+     <button id="sw0" type="button" class="pill">No wait</button>
+     <button id="sw1" type="button" class="pill">w = 1/2</button>
+     <button id="sw2" type="button" class="pill">w = 2</button>
+     <button id="sw3" type="button" class="pill">w = 3</button>
+   </div>
+   <p id="slopevalue" aria-live="polite" style="font-size:1.13em;font-weight:650;overflow-wrap:anywhere"></p>
+   <p id="slopeexact" style="overflow-wrap:anywhere"></p>
+   <div class="shelf">
+     <button id="slopeproof" type="button" class="pill">Proof of the bounds</button>
+     <button id="slopepairs" type="button" class="pill">Proof for adjacent prices</button>
+     <button id="slopeeffort" type="button" class="pill">Why the area derivative simplifies</button>
+   </div>
+   <small>Enter zero, a positive decimal or a fraction. The calculator uses integer arithmetic. The Lean formula applies to all nonnegative rational waiting times.</small>
+ </div>
+ <div class="box" id="sweepPanel">
+   <div class="crumb"><span>Result map</span><a href="../index.html#r=H.1">H.1</a><a href="../index.html#r=H.2">H.2</a></div><div class="tag"><a href="../index.html#r=H.1">Theorem H.1</a> · <a href="../index.html#r=H.2">Theorem H.2</a></div>
+   <div id="phasepaper" class="shelf"></div>
+   <h2>When does the five-phase gain first reach one?</h2>
+   <p>Let <i>a</i> be the controller gain. Maximize the magnitude of the open return over all five phases and the entire unit circle. The maximum equals one at a unique gain <i>a</i><sub>5</sub>.</p>
+   <p style="font-weight:650;overflow-wrap:anywhere">12.03507380341758747005 &lt; <i>a</i><sub>5</sub> &lt; 12.03507380341758747006</p>
+   <p>Every point attaining one there has phase <i>j</i> = 1 and satisfies <b>0.4092187822 &lt; cos(ω) &lt; 0.4092187823</b>. At any higher gain, the magnitude at that same point exceeds one.</p>
+   <div class="shelf">
+     <label for="sweepgain">Controller gain <i>a</i></label>
+     <input id="sweepgain" type="text" inputmode="decimal" maxlength="64" value="12.0351" style="width:14.2rem;max-width:100%">
+     <button id="sweepgo" type="button">Check gain</button>
+   </div>
+   <div class="shelf" style="margin-top:.7em">
+     <button id="sweep0" type="button" class="pill">Lower endpoint</button>
+     <button id="sweep1" type="button" class="pill">Midpoint</button>
+     <button id="sweep2" type="button" class="pill">Upper endpoint</button>
+     <button id="sweep3" type="button" class="pill">Rounded 12.0351</button>
+     <button id="sweep4" type="button" class="pill">a = 13</button>
+   </div>
+   <p id="sweepresult" aria-live="polite" style="font-size:1.13em;font-weight:650;overflow-wrap:anywhere"></p>
+   <p id="sweepdetail" style="overflow-wrap:anywhere"></p>
+   <div style="padding:.85rem 0;border-top:1px solid #9aadb855">
+    <strong>Numerical check at one frequency</strong>
+    <div class="shelf" style="align-items:center;margin:.55em 0">
+      <label for="sweepcos">cos(ω) = <output id="sweepcoslabel" for="sweepcos">0.4092187823</output></label>
+      <input id="sweepcos" type="range" min="-1" max="1" step="any" value="0.4092187822734951" style="flex:1;min-width:9em">
+      <button id="sweepcenter" type="button" class="pill">Critical frequency estimate</button>
+    </div>
+    <div id="sweepchart" aria-label="Magnitudes of the five phase returns at the selected frequency"></div>
+    <small>The vertical mark is 1. Each bar evaluates the selected frequency using the initial phase sample and 41 held increments in floating-point arithmetic. The exact gain comparison above uses all frequencies and remains valid when displayed values round to 1.</small>
+   </div>
+   <div class="shelf">
+     <button id="sweepproof" type="button" class="pill">Threshold and frequency</button>
+     <button id="sweepforward" type="button" class="pill">Why the crossing persists</button>
+     <button id="sweepdelay" type="button" class="pill">Delay 49 polynomial</button>
+   </div>
+   <small>Enter a positive decimal. The comparison uses integers and both endpoints are strict. The frequency test gives no specific unstable delay. At <i>a</i> = 13, Theorem H.2 places the first unstable positive integer delay at 49 on the one-second grid. The spectral radius at this delay lies strictly between 1.000121987149 and 1.000121987150. The fast-model threshold near 2.95636 concerns a different gain, κ<sub>f</sub>.</small>
+ </div>
+<div class="box" id="uniformPanel" style="background:#f2f8f7">
+ <div class="crumb"><span>Result map</span><a href="../index.html#r=H.3">H.3</a></div><div class="tag"><a href="../index.html#r=H.3">Corollary H.3</a> · Original setting a = 1</div>
+ <h3>One bound for every positive time constant</h3>
+ <p>Change the physical plant (1 + Ts)⁻⁴ and the offset within a five-second hold. The command path stays fixed at a = 1. Its norm satisfies 1/K* &lt; 0.68742067 &lt; 0.69. It bounds all the magnitudes here for every T &gt; 0 and every real offset between 0 and 5.</p>
+ <div id="uniformPage" class="shelf"></div>
+ <div class="pair7"><label for="uniformT">T in seconds <output id="uniformTv"></output></label><input id="uniformT" type="range" min="0.02" max="5" step="0.01" value="1"></div>
+ <div class="pair7"><label for="uniformJ">Offset in seconds <output id="uniformJv"></output></label><input id="uniformJ" type="range" min="0" max="5" step="0.01" value="1"></div>
+ <div class="pair7"><label for="uniformX">cos(ω) <output id="uniformXv"></output></label><input id="uniformX" type="range" min="-1" max="1" step="0.000001" value="0.650266"></div>
+ <div class="nbar"><button id="uniformFast" type="button" class="pill">Fast cascade</button><button id="uniformSlow" type="button" class="pill">Slow cascade</button><button id="uniformPeak" type="button" class="pill">Near peak frequency</button><button id="uniformDC" type="button" class="pill">Zero frequency</button></div>
+ <div id="uniformScale" style="background:#d7e5e8;height:12px;border-radius:4px;overflow:hidden"><div id="uniformValue" style="height:100%;background:#066d62"></div></div>
+ <p id="uniformRead" role="status" style="font-variant-numeric:tabular-nums"></p>
+ <small>The bar uses 41 held increments and floating-point arithmetic. Its full width is the upper estimate 1/1.45471332. The proof covers all frequencies and the entire positive half-line of T. For four equal lags Lean proves sharpness at every fixed offset. The paper treats arbitrary order via the first moment.</small>
+ <div class="shelf"><button class="pill" type="button" id="uniformPhys">Physical bound in Lean</button><button class="pill" type="button" id="uniformEnv">Impulse sequence bound</button><button class="pill" type="button" id="uniformConc">Concentration criterion</button><button class="pill" type="button" id="uniformSmall">Small-T limit</button><button class="pill" type="button" id="uniformSharp">Fixed-phase sharpness</button><button class="pill" type="button" id="uniformStrict">Uniform bound below one</button></div>
+</div>
+<div class="box joint" id="agesPanel" aria-labelledby="ageTitle" style="overflow-wrap:anywhere">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=3.7">3.7</a></div><div class="tag">Theorem 3.7 · Positive zero · H = 1</div>
+<h2 id="ageTitle">Can a periodic error beat a constant bias?</h2>
+<p>Apply unit holds directly to P(s) = (1 − s)/(1 + s)². The unit step has samples 1 − (1 + 2k)e⁻ᵏ, so the first increment is negative. Reverse the signs of the first M impulse samples, taking +1 at zero. Repeat this word and read the output at the last tick of each period.</p>
+<div class="shelf"><label for="agePeriod">Period M</label><input id="agePeriod" type="range" min="2" max="24" step="1" value="8" style="max-width:62%"><strong id="ageM"></strong><button class="pill" id="ageReset">Eight ticks</button></div>
+<p id="ageWord" style="font:600 1.03rem monospace;letter-spacing:.1em;overflow-wrap:anywhere"></p>
+<div id="ageGraph"></div>
+<p role="status" id="ageStats"></p>
+<p>The teal curve shows the first 16 cycle ends. The dotted line marks one. The bound subtracts the entire unobserved absolute tail, including terms that would help. A bound below one is inconclusive. The period limit comes from summing the geometric series of reversed terms.</p>
+<p>At M = 8 Lean proves y(8j + 7) ≥ 1.17992 for every j ≥ 0. The figure illustrates the row argument for the plant alone. The closed-loop obstruction uses the impulse response of the tracking system.</p>
+<div class="shelf"><a class="pill" href="../index.html#r=3.7">Return to 3.7</a><a class="pill" download="Periodic.csv" href="data/Periodic.csv">23 periods · CSV</a></div>
+</div>
+
+<div id="oscillationPanel" class="box joint" aria-labelledby="oscillationTitle" style="overflow-wrap:anywhere">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.24">11.24</a><a href="../index.html#r=11.25">11.25</a><a href="../index.html#r=11.26">11.26</a></div><div class="tag">Double integrator · x = 1 · c ≥ 2 · No wait</div>
+<h2 id="oscillationTitle">How many crossings does the optimum need?</h2><p><a href="#experiment/wait">Try the comparison at λ = 1/20 with and without a wait.</a></p>
+<p>For λ ≤ λ* ≈ 0.03654952586127338 the optimum in the extended class crosses zero infinitely often. The finite motions approach its cost without attaining it. For λ &gt; λ* the optimum stops in finite time. At λ ≥ 1/12 a monotone motion is optimal.</p>
+<div class="shelf jointselect">
+<label style="min-width:0">Weight and price β = λV/E<select id="oscillationSelect" style="width:100%;max-width:100%"></select></label>
+<button type="button" class="pill" id="oscZero">Zero effort weight</button>
+<button type="button" class="pill" id="oscCritical">Critical weight</button>
+<button type="button" class="pill" id="oscFinite">Finite stop</button>
+</div>
+<p class="jnote" id="oscVerdict" role="status" style="margin:15px 0"></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px">
+<div style="min-width:0">
+<h3 style="margin:0">Crossing phase and speed ratio</h3>
+<div id="oscProgress"></div>
+<p class="muted" style="margin-top:4px">The position reaches zero at j + θⱼ. The next speed magnitude is rⱼ times the current one. At final rest, θⱼ = 1 marks a stop.</p>
+</div>
+<div style="min-width:0">
+<h3 style="margin:0">The shrinking motion</h3>
+<div id="oscTrajectory"></div>
+<p class="muted" style="margin-top:4px" id="oscScale"></p>
+</div></div>
+<details style="margin:12px 0 0">
+<summary style="cursor:pointer;font-weight:600">Critical decay and numerical bounds</summary>
+<p style="margin-top:8px">The contact prices satisfy j²(βⱼ − 1/12) → π²/32. The corresponding weight limit has an extra factor λ′₊(1/12). At β = 1/12, the crossing moves towards the end of each hold with 1 − θⱼ ∼ 1/(2j). The speed ratio satisfies rⱼ ∼ 1/(4j²). Every new excursion becomes smaller, yet the motion never reaches permanent rest. Each hold still lasts one unit of time.</p>
+<p style="margin-top:8px;font-variant-numeric:tabular-nums" id="oscBounds"></p>
+</details>
+<div class="shelf"><a class="pill" href="../index.html#r=11.26">Read the theorem</a><a class="pill" href="#experiment/data">Data and scripts</a></div>
+<div style="border:1px solid #bddbd6;border-radius:12px;padding:14px;margin-top:16px">
+<div class="tag">Independent example · Theorems 11.24–11.25</div>
+<h3 style="margin:5px 0">How late could a finite optimum stop?</h3>
+<p>Here x = 1, c = 2 and w = 0. A two-hold competitor has E = 1 and V = 2, giving U = √(1 + 4λ). Move the slider to test the bound up to the included endpoint.</p>
+<label for="clockStep">Effort weight <b id="clockWeight"></b></label>
+<input id="clockStep" type="range" min="0" max="10" value="10" step="1" style="width:100%;display:block;accent-color:#086659">
+<p role="status" id="clockAnswer" style="font-variant-numeric:tabular-nums"></p>
+<p>The bound is conditional. In this example all the displayed weights are below λ*(0), so Theorem 11.26 rules out a finite optimum. The two-hold competitor supplies only the upper bound.</p>
+<div class="shelf"><a class="pill" href="../index.html#r=11.25">Theorem 11.25</a></div>
+</div>
+<section id="passagePanel" style="scroll-margin-top:90px" aria-labelledby="passageTitle">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.30">11.30</a><a href="../index.html#r=11.31">11.31</a><a href="../index.html#r=11.32">11.32</a></div><div class="tag">Section 11.12 · Four sequences</div>
+<h3 id="passageTitle">Why does π²/32 appear in different problems?</h3>
+<p>Compare the MIACE price excess M = β − 1/12 with a spline amplitude K, a continuous flight parameter O and a discrete passage parameter D. For each sequence S the scaled levels j²S approach π²/32 ≈ 0.30842514. The next term distinguishes them.</p>
+<p class="jnote">The factor π/2 measures a one-sided passage. For the spline weight g(t) = (1 + t²)⁻² it is also the integral of √g over [0, ∞). The normalization is j√(8Mⱼ) → π/2, so the scaled price tends to (π/2)²/8 = π²/32. Compare the angle profiles below, then examine their different corrections.</p>
+<details lang="bg"><summary>Защо точно π²/32? · Обяснение на български</summary>
+<p>Прочетете фазите на MIACE от края. Близо до първия контакт една стъпка е приблизително 4p + 2x². При квадратичната итерация на Elaskar и съавтори тя е точно толкова. След замяната t = x/√(2p) изминатата част от прехода се измерва с arctan t.</p>
+<p>При сплайна две допирания са разделени от движение от покой до покой. Когато ускорението почти не променя големината си, графиката на скоростта е приблизително триъгълник. Лицето му е 2K ≈ gℓ²/4, където ℓ е времето между допиранията. Получава се ℓ√g ≈ √(8K). При g(t) = (1 + t²)⁻² същата дължина се измерва с arctan t.</p>
+<p>Цялата полуос има ъглова дължина π/2. Разделете я на j части и повдигнете на квадрат. Така j²p клони към (π/2)²/8. Лявата графика показва съвпадането на профилите, а дясната показва различните поправки към броя стъпки. На малък екран графиките са една под друга.</p></details>
+<div class="around"><label for="passageStep"><b id="passageJ"></b> steps</label><span class="muted">Each tick doubles j</span></div>
+<input id="passageStep" type="range" min="0" max="12" value="6" step="1" aria-describedby="passageReadout">
+<div class="nbar">
+ <label for="nChosen">Event count j <input id="nChosen" type="number" step="1" min="1" max="4096" value="64" inputmode="numeric"></label>
+ <button class="pill" type="button" id="nGo">Calculate</button>
+ <button class="pill" type="button" id="n99">99</button>
+ <button class="pill" type="button" id="n100">100</button>
+ <button class="pill" type="button" id="n174">174</button>
+ <button class="pill" type="button" id="n175">175</button>
+ <button class="pill" type="button" id="n476">476</button>
+ <button class="pill" type="button" id="n477">477</button>
+ <button class="pill" type="button" id="n478">478</button>
+ <button class="pill" type="button" id="n4096">4096</button>
+</div>
+<p class="muted" id="nMsg" role="status">Choose any integer from 1 to 4096. The four levels are solved independently on this device.</p>
+<div class="nbar" aria-label="Skip to a calculation">
+<button type="button" class="pill nJump" data-part="nPhase">Profiles</button>
+<button type="button" class="pill nJump" data-part="nWait">Weight interval</button>
+<button type="button" class="pill nJump" data-part="nRatio">Displacement</button>
+<button type="button" class="pill nJump" data-part="nVerify">Exact signs</button>
+</div>
+<table aria-label="Comparison of four levels at the selected step count">
+<thead><tr><th scope="col">Sequence S</th><th scope="col">j²S</th><th scope="col">Shift</th><th scope="col">Limiting slope</th></tr></thead>
+<tbody id="passageTable"></tbody></table>
+<div class="pair">
+<div><b>Event angle as a fraction of π/2</b><div id="passageProfile"></div><p class="muted">All four profiles approach the diagonal. The MIACE phase deficit is read in reverse angular order. Long profiles are sampled for plotting. The error uses all the indices.</p></div>
+<div><b>Shift in the number of steps</b><div id="passageShift"></div><p class="muted">Plot j − π/√(32S) against j on a logarithmic axis. Circles mark the selected j. The limiting slope is measured with respect to ln j.</p></div>
+</div>
+<p class="jnote" id="passageReadout" role="status"></p>
+<div class="nm" id="finitePanel">
+ <div class="tag"><a href="../index.html#r=11.32">Corollary 11.32</a> · <a href="../index.html#r=12.1">Theorem 12.1</a></div>
+ <h3>How close is the half-step correction?</h3>
+ <p>Write C = π²/32 and ρⱼ = √(2Oⱼ). The residual δⱼ = j + 1/2 − √(C/Oⱼ) equals (1 − arctan(ρⱼ)/ρⱼ)/2. Multiplying by j² gives a strictly increasing sequence with limit π²/96.</p>
+ <div class="nvalues" id="finiteFlow"></div>
+ <small id="finiteFlowNote"></small>
+ <h3>Three tests on the same price sequence</h3>
+ <div class="nvalues" id="finitePrice"></div>
+ <div class="nbar"><button type="button" class="pill" id="jump100">100 · spline</button><button type="button" class="pill" id="jump175">175 · constant</button><button type="button" class="pill" id="jump477">477 · maximum</button></div>
+ <p id="finiteNote" aria-live="polite"></p>
+ <div class="shelf"><button type="button" class="pill" id="flowcert">Flow bound in Lean</button><button type="button" class="pill" id="flowUp">Strict increase</button><button type="button" class="pill" id="flowLimit">Limit π²/96</button><button type="button" class="pill" id="mcross">M and K</button><button type="button" class="pill" id="m175">First excess</button><button type="button" class="pill" id="m477">Peak neighbours</button></div>
+ <details><summary>Reproduce the exact comparisons</summary>
+ <p>The checks use exact arithmetic. Follow the <a href="../checks/README.md">replay guide</a> for the MIACE rows. To reproduce the spline comparison, extract TotalSim.zip and run <code>python3 separation.py</code> there. Its output uses δ for M and a for K.</p>
+ <div class="shelf"><a class="pill" download="check_miace.py" href="../checks/check_miace.py">check_miace.py</a><a class="pill" download="TotalSim.zip" href="data/TotalSim.zip">TotalSim.zip</a></div>
+ </details>
+</div>
+<section class="nm" id="peakPanel" style="scroll-margin-top:82px">
+ <div class="crumb"><span>Result map</span><a href="../index.html#r=12.1">12.1</a></div><div class="tag"><a href="../index.html#r=12.1">Theorem 12.1</a> · First contact with the clipping threshold</div>
+ <h3>Why is 477 the unique maximum?</h3>
+ <p>Let j be the slot of first contact. The excess price Mⱼ decreases as j increases. Multiplying it by j² gives a different picture. The scaled price Uⱼ = j²Mⱼ crosses C = π²/32 at 175, peaks at 477 and then decreases strictly towards C from above.</p>
+ <div class="shelf" id="peakLinks"></div>
+ <div class="shelf" id="peakFinal"></div>
+ <div class="nbar" role="group" aria-label="Chart range">
+  <button type="button" class="pill" id="peakAll">All 1,024 indices</button>
+  <button type="button" class="pill" id="peakSpline">Spline test at 100</button>
+  <button type="button" class="pill" id="peakCross">Crossing at 175</button>
+  <button type="button" class="pill" id="peakFocus">Maximum at 477</button>
+  <button type="button" class="pill" id="peakTail">After the maximum</button>
+ </div>
+ <p style="margin-bottom:0"><b id="peakAxis"></b></p>
+ <div id="peakPlot" style="background:white;border-radius:8px;overflow:hidden;cursor:crosshair" title="Select an index on the chart"></div>
+ <small id="peakCaption"></small>
+ <div class="nbar" style="margin-top:12px">
+  <button id="peakBack" type="button" class="pill" aria-label="Previous index">−1</button>
+  <label for="peakNumber">Contact j <input id="peakNumber" inputmode="numeric" type="number" min="1" max="1024" step="1" value="477" style="max-width:6em"></label>
+  <button id="peakNext" type="button" class="pill" aria-label="Next index">+1</button>
+  <button type="button" id="peakProfiles" class="pill">Compare four profiles here</button>
+ </div>
+ <input id="peakSlider" aria-label="Contact index within the displayed range" type="range" min="470" max="484" value="477" step="1" style="width:100%;accent-color:#066d62">
+ <div id="peakCert" role="status" style="font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.55"></div>
+ <p id="peakGap" style="font-variant-numeric:tabular-nums;overflow-wrap:anywhere"></p>
+ <p id="peakCompare"></p>
+ <div style="background:#fff;border-left:3px solid #066d62;padding:10px 14px;margin:12px 0">
+   <h4 style="margin:0">How far below π²/32 must the spline stay?</h4>
+   <p>For every positive j, the shifted bound (j + 1/30)²Kⱼ ≤ C gives j²Kⱼ ≤ C(30j/(30j + 1))². The factor is strictly below one.</p>
+   <div id="peakShifted" style="font-variant-numeric:tabular-nums"></div>
+   <small>These bounds use 0.30842513 &lt; C &lt; 0.30842514. The display rounds the ceiling up and the gap down using integer arithmetic.</small>
+ </div>
+ <details><summary>Where does the extra 1/30 come from?</summary>
+  <p>Measure widths in the reversed angle π/2 − arctan(t). If a middle arc has width w, assign 4w/3 to the arc at infinity and 7w/10 to the arc at the origin. Together the two ends use 2 + 1/30 middle widths. The j arcs then span (j + 1/30)w = π/2.</p>
+  <p id="peakPartition"></p>
+ </details>
+ <details><summary>Why is π²/32 the limit of j²Mⱼ?</summary>
+  <p>The passage time Tⱼ is the integral of 1/(8Uⱼ + x²) from 0 to 2j. The phase equations give |Tⱼ − 1| ≤ 12δ + 36/(jδ) for every δ &gt; 0. Choosing δ = √(3/j) makes the bound 24√(3/j), which tends to zero.</p>
+  <p id="peakClock"></p>
+  <p>At a fixed positive level b the same integral tends to π/(2√(8b)). This limit equals one exactly at b = π²/32. The integral decreases as b increases. Comparison with fixed levels just above and below π²/32 forces Uⱼ to converge to it.</p>
+ </details>
+ <details lang="bg"><summary>Какво се променя при 100, 175 и 477?</summary>
+  <p>Първо сравняваме две различни задачи. При j = 100 цената Mⱼ надминава амплитудата на сплайна Kⱼ. После сравняваме j²Mⱼ със собствената му граница π²/32. Превишаването започва при 175. Самата цена Mⱼ продължава да намалява.</p>
+  <p>При j = 477 множителят j² за последен път компенсира спада на Mⱼ. При съответната цена β₄₇₇ движението от следствие 11.27 има 476 обръщания. Разликата със съседната стойност при 478 е по-малка от една милиардна. Затова отделяме числения чертеж от проверката с цели числа.</p>
+  <p>Как разбираме, че няма втори максимум? Проверяваме съседните двойки до 1024. За останалите индекси въвеждаме непрекъснат параметър между два поредни контакта и доказваме, че съответната функция намалява. В Lean извеждаме производната от уравненията за самите фази. Събирането на локалните оценки за времето на преминаване дава границата π²/32. За сплайна по-силната оценка (j + 1/30)²Kⱼ ≤ π²/32 показва защо след 175 той не може да настигне цената.</p>
+ </details>
+ <details><summary>What is proved beyond the chart?</summary>
+  <p>The coloured line uses rounded midpoints. The printed intervals come from exact integer residuals. The chart subtracts the displayed endpoints. The script compares the integers before rounding, so its lower bounds can be slightly tighter. Every pair of adjacent intervals through 1,024 is disjoint. Lean verifies strict order on both sides of the peak over this range.</p>
+  <p>Starting at j = 1,024, the price runs continuously between two adjacent contacts. Write p = 4(β − 1/12), let d be the deficit of the last phase, and set A(d) = d − d² + d³/3. The index j + A(d)/p moves from j to j + 1. In Lean, the tridiagonal response gives the derivative of d. The resulting sign for the derivative of the scaled price rules out every later increase.</p>
+  <p>The passage-time bounds telescope along the actual phases. They give Uⱼ → C. Strict decrease after 477 then forces Uⱼ &gt; C there. For 175 ≤ j ≤ 477 this follows from the rising branch.</p>
+  <p>The rational test separates Kⱼ and Mⱼ through 174. The shifted spline bound follows from the first 99 cases and an explicit family of partitions for j ≥ 100. From 175 onward we have j²Kⱼ &lt; C &lt; Uⱼ. Open the Lean statements below to inspect each step.</p>
+  <div class="shelf" id="peakLean"></div>
+ </details>
+ <details><summary>Reproduce the interval table</summary>
+  <p>Follow the <a href="../checks/README.md">replay guide</a> for the 524,800 cubic rows through j = 1024 and the extended table through j = 2048. The generator in solver.c is optional.</p>
+  <p>The separator check compares the price and spline through 174 and verifies the shifted estimate through 99. <a class="pill" download="Separator.md" href="../checks/Separator.md">Separator.md</a></p>
+  <p>Run <code>python3 check_barrier.py</code> to enclose the starting value at phase 20. <a class="pill" download="check_barrier.py" href="../Lean/checks/check_barrier.py">check_barrier.py</a></p>
+  <div class="shelf"><a class="pill" download="bounds.csv" href="../checks/bounds.csv">bounds.csv</a><a class="pill" download="check_peak.py" href="../Lean/checks/check_peak.py">check_peak.py</a><a class="pill" download="check_separator.py" href="../Lean/checks/check_separator.py">check_separator.py</a><a class="pill" download="Peak.md" href="../checks/Peak.md">Peak.md</a><a class="pill" download="solver.c" href="../checks/solver.c">solver.c</a></div>
+ </details>
+</section>
+<div id="hcontactPanel" class="nm" style="scroll-margin-top:15px">
+  <div class="crumb"><span>Result map</span><a href="../index.html#r=11.29">11.29</a></div><div class="tag" style="margin-top:0">Theorem 11.29 · Perfect splines</div>
+  <h3>Where does the extra contact go?</h3>
+  <p>Allow one more switch. Each old interior contact now lies strictly between two new ones. The endpoints stay at zero and infinity. Here j counts the cells. With at most j − 1 switches, the least uniform bound B<sub>j−1</sub> equals the alternating amplitude K<sub>j</sub>.</p>
+  <div class="hcTools">
+    <label>Weight g(t)
+      <select id="hcWeight">
+        <option value="exp">exp(−t)</option>
+        <option value="cube">(1 + t)⁻³</option>
+        <option value="arc" selected>(1 + t²)⁻²</option>
+      </select>
+    </label>
+    <label for="hcLevel">Cells <b id="hcWhich"></b>
+      <input id="hcLevel" type="range" min="1" max="12" value="6" step="1">
+    </label>
+    <label>Physical time axis
+      <select id="hcAxis"><option value="log">Logarithmic in 1 + t</option><option value="linear">Linear in t</option></select>
+    </label>
+  </div>
+  <div id="hcMetrics" class="nvalues" role="status"></div>
+  <div class="pair">
+    <div><b>Physical time t</b><div id="hcTime"></div>
+      <p class="muted" id="hcTimeNote"></p></div>
+    <div><b>Fraction of total length u(t) / L</b><div id="hcLength"></div>
+      <p class="muted" id="hcLengthNote"></p></div>
+  </div>
+  <div class="hcTools"><label id="hcPick">Contact i <select id="hcIndex"></select></label>
+    <div id="hcGap" role="status"></div></div>
+  <details>
+    <summary>Contact coordinates and numerical checks</summary>
+    <div id="hcTable"></div>
+    <p>The switch splits each regular cell into equal masses of g. Starting at infinity, bisection matches the displacement on each cell to 2K. The first cell uses the first moment from zero. The residual is the largest absolute error in either mass balance or displacement across both rows, recomputed from physical times.</p>
+    <p>These floating-point values illustrate the theorem. The equality between the least feasible bound and the alternating amplitude is proved in Lean.</p>
+  </details>
+  <div class="shelf"><a class="pill" href="../index.html#r=11.29">Theorem 11.29</a></div>
+</div>
+
+<div class="nm">
+<div class="tag">Interior profile · Theorem 11.30</div>
+<h3>What has happened at contact i?</h3>
+<label for="nPhase"><strong id="nIndex"></strong></label>
+<input id="nPhase" type="range" min="0" max="64" value="16" step="1">
+<div class="nbar"><button type="button" class="pill" id="nQ1">Quarter</button><button type="button" class="pill" id="nQ2">Half</button><button type="button" class="pill" id="nQ3">Three quarters</button></div>
+<div class="nvalues" id="nProducts"></div>
+<p class="muted" id="nIdeal"></p>
+<div class="tag">Effort weight · Corollary 11.31</div>
+<h3>Which interval selects exactly j reversals?</h3>
+<p>Start at rest with x &gt; 0. The whole weight diagram applies for x/c ≤ κ ≈ 0.70607836. The admissible range for a single interval can be larger. One unit of waiting means one sampling period.</p>
+<label for="nWait">Waiting holds <strong id="nWaitTitle"></strong></label>
+<input id="nWait" type="range" min="0" max="24" value="0" step="1">
+<div id="nLambda" aria-live="polite"></div>
+<div class="nvalues" id="nWidths"></div>
+<p class="muted" id="nWidthTest"></p>
+<p>The interval includes λⱼ₊₁ and excludes λⱼ. At the upper endpoint the number of reversals drops to j − 1. Multiply by H⁴ for the physical weight. The reported digits are numerical approximations.</p>
+<div class="tag">Admissibility · Theorem 11.26</div>
+<h3>How far can the same construction go?</h3>
+<label for="nRatio">Displacement x/c <strong id="nRatioValue"></strong></label>
+<input id="nRatio" type="range" min="1" max="1050" value="700" step="1">
+<div class="nvalues" id="nCaps"></div>
+<p id="nFeasible" role="status"></p>
+<div class="nbar"><button class="pill" id="n90" type="button">x/c = 0.90</button><button class="pill" id="n95" type="button">x/c = 0.95</button></div>
+<details open><summary>Crossing and reversal at the included endpoint</summary>
+<p id="nEvents"></p>
+<label for="nHold">Moving hold after launch <strong id="nHoldTitle"></strong></label>
+<input id="nHold" type="range" min="1" max="64" step="1" value="1">
+<div class="nvalues" id="nSplit"></div>
+<p class="muted" id="nIdentity"></p>
+
+</details>
+<p>The smaller K in this pair is the limit for the entire interval. At larger displacements an active acceleration bound can change the optimizer. These tests concern this family of motions only. Here K(β) is a displacement ratio, separate from the spline level Kⱼ.</p>
+
+<details><summary>Why a nonsettling optimum must cross again · 11.24</summary>
+<p>Choose a trial support price β. The inequality ℓ² &gt; 4β guarantees both signs in every sufficiently late block of 2ℓ+1 holds if a nonsettling optimum exists. This implication alone does not establish existence at the selected price.</p>
+<label for="nPrice">Support price <strong id="nPriceTitle"></strong></label><input id="nPrice" type="range" min="0" max="300" step="1" value="8">
+<p id="nBlock"></p>
+</details>
+<div class="tag">Exact comparison · Section 12.6</div>
+<h3>Where does the order change?</h3>
+<div id="nOrder"></div>
+<p><strong id="nExact"></strong></p>
+<div class="nbar"><button class="pill" type="button" id="nVerify">Check all 100 levels</button></div>
+<progress id="nProgress" value="0" max="100"></progress>
+<div id="nChecked" role="status">The integer check is independent of the floating-point graph. PassageAngle.firstCrossover independently proves all 100 comparisons in Lean, including strict decimal separators for levels 99 and 100.</div>
+<details><summary>How to read the numerical evidence</summary>
+<p>The power-of-two marks show the precomputed reference values. The selected level is solved again by bisection. The MIACE computation refines its interior phases by a tridiagonal Newton step. The spline calculation adjusts each mass median and interval length from the right. The two remaining rows solve the flow-time equation and the discrete quadratic recurrence.</p>
+<p>For 108 levels the weight interval is also checked with a separate 60-digit decimal solution. An internal consistency check compares both methods. A separate integer calculation verifies the sign of M − K at every index from 1 through 100. It bounds all Taylor and rounding errors before accepting a strict inequality. Beyond 100 the calculated sign is an illustration. The positive asymptotic separation gives no explicit cutoff here.</p>
+</details>
+<div class="shelf"><a class="pill" download="weights.csv" href="data/weights.csv">108 reference levels · CSV</a></div>
+</div>
+<p><b>The only change of order.</b> M is smaller than K at every level through 99. At j = 100 the order reverses. PassageAngle.firstCrossover and the independent integer check give M₉₉ &lt; 0.0000313550 &lt; K₉₉ and K₁₀₀ &lt; 0.0000307329 &lt; M₁₀₀. Theorem 12.1 proves Mⱼ &gt; Kⱼ for every j ≥ 100. The integer check above covers the range through 100.</p>
+<div class="shelf"><a class="pill" href="../index.html#r=11.29">11.29 · Contacts</a><a class="pill" href="../index.html#r=11.30">11.30 · Profiles</a><a class="pill" href="../index.html#r=11.31">11.31 · Spacing</a></div>
+<details><summary>What does each step measure?</summary>
+<p>At a MIACE contact price the optimal motion has j − 1 reversals and j + 1 holds. Write eᵢ = 1 − θᵢ. The angle is π/2 − arctan(eᵢ/√(2M)). The corresponding effort weight requires the conversion λ(β).</p>
+<p>The perfect spline has acceleration of magnitude (1 + t²)⁻² and j − 1 free knots. Each contact at time t gives the angle arctan t. This choice of acceleration bound matches the full limiting profile.</p>
+<p>For S = O or D start at x = 0 and reach 1 after j units of time or j iterations. Use dx/dt = 4S + 2x² for the flow and add 4S + 2x² at each discrete step. The angle is arctan(x/√(2S)). This compares one passage before reinjection. It does not average over starting points.</p>
+<p>These are floating-point examples. The numerical project contains bridge.py and the underlying values.</p></details>
+</section>
+<div id="waitPanel" style="background:#eff6f8;border-radius:12px;padding:14px;margin-top:16px">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.15">11.15</a><a href="../index.html#r=11.26">11.26</a><a href="../index.html#r=11.27">11.27</a></div>
+<h3 style="margin-top:0">Can a single waiting hold change the optimum?</h3>
+<p>Keep λ = 1/20 and x = 1, c = 2. The position is initially unknown in [−1, 1], the plant starts at rest, and only the upper bound D on the constant delay is announced. Use the sampling period H as the unit of time.</p>
+<label for="oscWait">Announced delay bound  <b id="oscWaitLabel"></b></label>
+<input id="oscWait" type="range" min="0" max="3" step="0.05" value="0" style="width:100%;accent-color:#066763;display:block;margin:10px 0">
+<div class="shelf"><button class="pill" id="oscInstant">D = 0</button><button class="pill" id="oscShort">D = 0.05H</button><button class="pill" id="oscLong">D = 2.5H</button></div>
+<p class="jnote" id="oscBound" role="status"></p><p class="muted">The optimal value includes the waiting cost. Squaring wx + A gives a term 2wxA that changes how the controller trades off position error against effort after the first trusted reading. The exact threshold λ*(w) increases by 1/(12 V₁⁄₁₂) per wait. Every positive bound needs at least one hold, even if the actual delay turns out to be zero. The chart above explores the separate no-wait family.</p>
+</div>
+</div>
+
+<div id="signedPanel" class="box joint" aria-labelledby="signedTitle" style="overflow-wrap:anywhere">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.28">11.28</a></div><div class="tag">Double integrator · x = 4c · Inside the open gap</div>
+<h2 id="signedTitle">A single reversal is optimal</h2>
+<p>The best path crosses zero during the fifth hold, reverses once and comes to rest at the end of hold seven. Even in the case with two waiting holds, the tiny excursion below zero gives a strict saving. The cap and sampling period equal one.</p>
+<div class="shelf jointselect">
+<label style="min-width:0">Choose one of 21 verified cases<select id="signedSelect" style="width:100%;max-width:100%"></select></label>
+<button type="button" class="pill" id="signedBase">λ = 35/16 · w = 0</button>
+<button type="button" class="pill" id="signedTiny">λ = 3 · w = 2</button>
+<button type="button" class="pill" id="signedLate">λ = 2.69 · w = 0</button>
+</div>
+<div class="jgrid" id="signedStats" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,362px),1fr));gap:18px;margin:12px 0 16px">
+<div style="min-width:0">
+<h3 style="margin:0 0 4px">Seven holds after the wait</h3>
+<div id="signedFull"></div>
+<p class="muted" style="margin-top:5px">Time starts at release. The velocity is positive towards the target. Dots mark its values at the sampling instants.</p>
+</div>
+<div style="min-width:0">
+<h3 style="margin:0 0 4px">The overshoot under magnification</h3>
+<div id="signedZoom"></div>
+<p id="signedCaption" class="muted" style="margin-top:5px"></p>
+</div></div>
+<div class="nm">
+<div class="tag">Theorem 11.28 · Uniqueness</div>
+<h3>What is the cost of reducing the reversal?</h3>
+<p>Keep the crossing parameter t fixed and reduce the height h in the seven-hold formula. The two plots above remain at the optimum. The table below evaluates a feasible competitor with the same displacement and cap.</p>
+<label for="nReduce">Reduction in height <strong id="nReduceTitle"></strong></label>
+<input id="nReduce" type="range" min="0" max="100" step="1" value="50">
+<div class="nvalues" id="nLoss"></div>
+<p id="nLossValues"></p>
+<p class="muted" id="nLossInfo"></p>
+
+</div>
+<p id="signedStatus" role="status" class="jnote" style="margin:8px 0 12px"></p>
+<details style="margin-top:10px">
+<summary style="cursor:pointer;font-weight:600">Velocity knots, exact inputs and cost bounds</summary>
+<p id="signedKnots" style="margin-top:12px;font-variant-numeric:tabular-nums"></p>
+<p id="signedExact" style="margin-top:8px;font-variant-numeric:tabular-nums"></p>
+<p class="muted" style="margin-top:8px">All bounds are rounded outwards using rational arithmetic. The drawings use the midpoint of each enclosure. The squared cost includes waiting. For any cap scale c multiply the positions and velocities by c and the squared costs by c².</p>
+</details>
+<div class="shelf"><a class="pill" href="../index.html#r=11.28">Read the theorem</a><a class="pill" href="#experiment/four">Two weight ranges</a><a class="pill" href="#experiment/data">Data and scripts</a></div>
+</div>
+
+<div class="box" id="fourWrap"><section id="fourPanel" aria-labelledby="fourTitle" style="border-top:1px solid var(--light);padding-top:18px;margin-top:22px;overflow-wrap:anywhere">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.22">11.22</a><a href="../index.html#r=11.23">11.23</a></div><div class="tag">Double integrator · x = 4c · Two disjoint ranges</div>
+<h3 id="fourTitle">Can monotone optimality disappear and return?</h3>
+<p>Yes. Both low and high effort weights admit a monotone minimizer. Inside the open gap, a change of direction beats every monotone motion. The comparison allows any finite settling time.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;align-items:center;margin-top:12px">
+<div style="min-width:0">
+<div class="shelf jointselect" style="margin-top:0">
+<label>Wait w<select id="fourW"><option>0</option><option>1</option><option>2</option><option>3</option><option>12</option></select></label>
+<label for="fourL">Effort weight λ   <strong id="fourRead"></strong></label></div>
+<input style="display:block;width:100%;margin:5px 0;accent-color:#00796c" id="fourL" type="range" min="0" max="16" step="0.0125" value="2.1875">
+<p class="muted">Try the three exact cases at w = 0.</p>
+<div class="shelf" style="margin-top:5px"><button type="button" class="pill" id="fourLow">λ = 1</button><button type="button" class="pill" id="fourGap">λ = 35/16</button><button type="button" class="pill" id="fourHigh">λ = 16</button></div>
+</div>
+<div style="min-width:0">
+<div id="fourChart"></div>
+<p class="muted">The filled dots belong to the green intervals. The bar uses λ/(λ + λ₂) to show the full range of weights.</p>
+</div></div>
+<p class="jnote" id="fourStatus" role="status" style="margin:14px 0 7px"></p>
+<p id="fourChoice"></p>
+<div style="background:#eff5f8;padding:15px;border-radius:12px;margin:12px 0 16px">
+<h4 style="margin:0 0 6px">Keep λ = 3 and change only the delay bound</h4>
+<p style="margin-top:0">Each button sets the required wait w = ⌈D/H⌉. A monotone minimax law exists exactly at D = 0 or D &gt; 2H. The actual delay can be any constant within the announced bound. Initial position alone is unknown and readings are exact.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px"><button type="button" class="pill" style="border-radius:8px;display:block;white-space:normal;padding:8px 4px;color:#007165" id="waitTest0"><b>D = 0</b><br>w = 0<br>Monotone</button><button type="button" class="pill" style="border-radius:8px;display:block;white-space:normal;padding:8px 4px;color:#92400e" id="waitTest1"><b>0 &lt; D ≤ H</b><br>w = 1<br>Reversal</button><button type="button" class="pill" style="border-radius:8px;display:block;white-space:normal;padding:8px 4px;color:#92400e" id="waitTest2"><b>H &lt; D ≤ 2H</b><br>w = 2<br>Reversal</button><button type="button" class="pill" style="border-radius:8px;display:block;white-space:normal;padding:8px 4px;color:#007165" id="waitTest3"><b>2H &lt; D ≤ 3H</b><br>w = 3<br>Monotone</button></div><p class="muted" style="margin:9px 0 0">At two and three holds the best monotone profile has speeds [1, 2, 1] for c = 1. Its price drops from 3/2 to 6/5. Every longer wait also admits a monotone optimum.</p>
+</div>
+<details style="margin:12px 0"><summary style="cursor:pointer;font-weight:600">Exact endpoints and the strict comparison</summary>
+<p style="margin-top:8px">Let t₀ be the unique root of 5t³ − 6t² − 18t + 1 = 0 in [0, 1/10], and set s₀ = 3/2 − t₀³/6. A monotone minimizer exists exactly for 0 ≤ λ ≤ λ₁ or λ ≥ λ₂, with λ₁ = (w + 2)s₀/2 and λ₂ = 3(4w + 9)/10.</p>
+<p style="margin-top:8px">At c = 1, w = 0 and λ = 35/16, every monotone trajectory has A + 3V/4 ≥ 11. The speeds [1, 3/2, 5/4, 1/4] attain the minimum squared cost 385/4 in this class. Here A is absolute position area and V is absolute force area. Initial and final speeds are zero.</p>
+<p style="margin-top:8px">Take h = 1/100000 and use [1, 3/2, 5/4 + h, 1/4 + h, −h, −h]. The seven holds respect the cap and end at rest. Integrating across the crossing gives A′ ≤ 35/4 − 37h/24 and V′ = 3 + 2h.</p>
+<p style="margin-top:8px"><strong>J′² ≤ 385/4 − 41993591/5760000000000 &lt; 385/4.</strong> The strict saving proves that the best monotone motion can be beaten. The seven-hold optimum above makes a larger saving.</p>
+</details>
+<div class="shelf"><a class="pill" href="../index.html#r=11.22">Read the theorem</a></div>
+</section>
+</div>
+<div id="allPanel" class="box" style="overflow-wrap:anywhere">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.20">11.20</a><a href="../index.html#r=11.21">11.21</a></div><div class="tag">Theorems 11.20 &amp; 11.21 · Arbitrary displacement</div>
+<h2>Which distances admit a monotone optimum?</h2>
+<p>Choose a cell to inspect the best monotone motion. Each column gives an effort weight λ. The acceleration cap and sampling period equal one and the initial velocity and wait are zero.</p>
+<div class="shelf" style="margin-bottom:12px"><strong style="color:#076656">M · Monotone optimum</strong><strong style="color:#92400e">R · A reversal improves the cost</strong></div>
+<div id="regimeGrid" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;max-width:760px;text-align:center;align-items:center;font-variant-numeric:tabular-nums"></div>
+<p class="jnote" id="regimeText" role="status" style="margin-top:16px"></p>
+<div id="regimeStats" class="jgrid"></div>
+<p class="muted" id="regimeInfo"></p>
+<details><summary style="cursor:pointer;font-weight:600">Two universal constants and the finite comparison</summary>
+<p>Compute s = 2λV/E from the best monotone profile. When s ≥ 2/3, a finite system of polynomial inequalities decides whether any reversal helps. Its dual test needs only 2 + ⌈N/2⌉ additional holds, where N is the stopping time after waiting.</p>
+<p>When s &lt; 2/3 and x/c &gt; 2, the only possible ratios are 4, 6, 9, 12 and 16. The least prices for 4, 12 and 16 are 0, 7/15 and 7/12, respectively. For the other two, the exact lower endpoints lie in the following rational intervals of width 10⁻²⁴.</p>
+<div id="regimeBounds"></div>
+<p>The exact threshold is defined by the supporting inequalities. The program reports an unresolved comparison if a supplied price falls inside the remaining uncertainty. All stored examples are decided.</p></details>
+<div class="shelf" style="margin-top:12px"><a class="pill" href="../index.html#r=11.20">Finite test</a><a class="pill" href="../index.html#r=11.21">Five distances</a><a class="pill" href="#experiment/data">Data and scripts</a></div>
+</div>
+
+<div id="totalPanel" class="box joint">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.18">11.18</a></div><div class="tag">Whole-transient MIACE · Double integrator · 27 exact optima</div>
+<h2>How much does waiting change the best motion?</h2>
+<p>The plant starts at rest a distance x from zero. The delay bound D is known, the measurements are exact and H = K = Q = 1. Waiting w = ⌈D⌉ ticks makes the initial position observable. Writing A = E and B = V, the cost J² = A² + λB² includes that wait in the absolute position area A. The effort B is the integral of the absolute command.</p>
+<div class="shelf jointselect">
+<label>Initial distance x<select id="totalX"><option selected>1</option><option>5</option><option>12</option></select></label>
+<label>Blind wait w<select id="totalW"><option selected>0</option><option>3</option><option>12</option></select></label>
+<label>Effort weight λ<select id="totalL"><option>1</option><option>16</option><option selected>256</option></select></label>
+</div>
+<div class="jgrid" id="totalStats" role="status" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px;align-items:center">
+<div style="min-width:0;background:#f4f8fa;border-radius:10px;padding:8px">
+<div class="line" style="font-size:13px;font-weight:650;justify-content:center;gap:15px"><span style="color:#006c62">━ Optimal monotone</span><span style="color:#9e4b10">┄ Best equal holds</span></div>
+<div id="totalPlot"></div>
+<div class="muted" style="text-align:center">Position and command from reset. Shading marks the blind wait.</div>
+</div>
+<div style="min-width:0"><h3 id="totalTitle"></h3><p id="totalCompare"></p><p id="totalWait"></p><p id="totalSupport" class="jnote"></p></div>
+</div>
+<p>Allowing both directions, the supporting inequality in double.py certifies 11 cases. The flat and residual profiles certify 11, including seven of those. The boundary case x = c adds one more, giving 16 of 27 by those tests. The general criterion decides all 27 cases. In 20 a monotone minimum exists. In seven a reversal is strictly better.</p>
+<div class="shelf"><a class="pill" href="../index.html#r=11.18">Monotone optimum</a><a class="pill" href="../index.html#r=11.19">Sharp threshold</a></div>
+<details><summary>Inspect the exact sequences and supporting inequality</summary>
+<p id="totalMotion"></p><p id="totalWitness"></p>
+<p class="muted">Exact rational checks cover every finite horizon. The optional linear programming check in double.py uses a finite horizon only. Savings compare J, the square root of the displayed score.</p></details>
+<div id="thresholdPanel" style="border-top:1px solid var(--light);padding-top:16px;margin-top:18px">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.19">11.19</a></div><div class="tag">Theorem 11.19 · Sharp threshold · c = 1</div>
+<h3>When is a reversal worth its extra effort?</h3>
+<p>For c = 1, the critical weight drops to zero at x = 1 and x = 2. Compare x = 1 with a distance on either side, using the controls below. The table compares two motions at three effort weights. The entries are squared costs, J². A negative change means the second motion costs less.</p>
+<div class="shelf jointselect">
+<label>Distance x<select id="thresholdX"><option>1/2</option><option>1</option><option>3/2</option></select></label>
+<label>Blind wait w<select id="thresholdW"><option>0</option><option>3</option><option>12</option></select></label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:1.5rem;margin-top:1rem">
+<div id="critPlot" style="min-width:0"></div>
+<div style="min-width:0">
+<div class="tag">All distances through twice the cap</div>
+<label for="critX">Distance x/c   <strong id="critRead"></strong></label>
+<input aria-label="Distance in units of the cap" style="display:block;width:100%;margin:12px 0;accent-color:#00796c" type="range" min="1" max="200" value="50" step="1" id="critX">
+<div class="shelf"><button class="pill" id="atFirst">x = c</button><button class="pill" id="atSecond">x = 2c</button></div>
+<p id="critResult" role="status"></p>
+<p class="muted">The green region includes the solid lines. At the two filled points any nonnegative weight allows a monotone minimizer. Open circles show one-sided limits. Moving this slider leaves the table at the distance selected above.</p></div></div>
+<p class="jnote" id="thresholdStatement"></p><p id="thresholdCase"></p>
+<div id="thresholdTable" role="status"></div>
+<p class="muted" id="thresholdExplain"></p>
+<div class="shelf"><a class="pill" href="../index.html#r=11.19">Read the theorem</a></div>
+</div>
+<div style="border-top:1px solid var(--light);padding-top:16px;margin-top:18px">
+<div class="tag">A separate comparison · x = 5, w = 3, λ = 1</div>
+<h3>Can a small overshoot help?</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:15px;align-items:center">
+<div style="min-width:0"><p id="totalCounter"></p><p class="muted">This example compares the monotone optimum with one admissible motion that crosses zero. The unrestricted minimum could be lower still.</p></div>
+<div style="min-width:0;background:#f4f8fa;border-radius:10px;padding:8px"><div class="line" style="font-size:13px;font-weight:650;justify-content:center;gap:14px"><span style="color:#006c62">━ Monotone</span><span style="color:#9e4b10">┄ With overshoot</span></div><div id="totalCross"></div><div class="muted" style="text-align:center">Close-up of the final 1.5 ticks. Time measured from reset.</div></div>
+</div></div>
+</div>
+<div id="higherPanel" class="box joint">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.17">11.17</a></div><div class="tag">Higher orders · Six rational certificates</div>
+<h2>How close can we get to the optimum with reversals allowed?</h2>
+<p>Start at distance 1 with all derivatives zero and H = K = Q = 1. Select the chain order and a wait–weight pair. The two bounds enclose the least possible J across all finite motions. Here we display J itself.</p>
+<div class="shelf jointselect">
+<label>Order n<select id="higherN"><option>3</option><option>4</option></select></label>
+<label>Wait and effort weight<select id="higherL"><option value="1">w = 0 · λ = 1</option><option value="16">w = 3 · λ = 16</option><option value="256">w = 0 · λ = 256</option></select></label>
+</div>
+<div id="higherStats" class="jgrid" role="status" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;align-items:center">
+<div style="min-width:0;background:#f4f8fa;border-radius:10px;padding:8px"><div id="higherPlot"></div><div class="muted" style="text-align:center">Position samples of the feasible motion. Lines connect tick values and omit the motion inside each hold.</div></div>
+<div><p>For the upper bound, check 30 commands, integrate bounds for the absolute position on each hold and verify exact terminal rest. For the lower bound, a test function uses 18 cells per hold and vanishes after hold 30. A competitor may continue beyond that time.</p><p class="jnote">The endpoints round outwards. The gap is the interval width divided by its lower endpoint. The plotted samples are rounded for display.</p></div>
+</div>
+<details><summary>Exact bounds on J² and position samples</summary><p id="higherExact"></p><p id="higherSamples"></p></details>
+<div class="shelf"><a class="pill" href="../index.html#r=11.17">Tail estimate</a></div>
+</div>
+<div id="replayPanel" class="box joint">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.14">11.14</a><a href="../index.html#r=11.16">11.16</a></div><div class="tag">Unknown delay bound · Single integrator · Eight exact trials</div>
+<h2>How much effort can an old record force?</h2>
+<p>Here H = K = Q = R = 1. The plant starts at +1 or −1. Each trial reverses the initial sign and reproduces the previous readings until the true output can arrive. The constant delay grows eightfold. A controller unaware of this change must issue the same earlier commands.</p>
+<div class="shelf jointselect"><label>Trial k<select id="totalK"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label></div>
+<div class="jgrid" id="replayStats" role="status" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;align-items:center">
+<div style="min-width:0;background:#f4f8fa;border-radius:10px;padding:8px"><div class="muted" style="text-align:center">Absolute effort B across the eight trials</div><div id="replayPlot"></div><div class="muted" style="text-align:center">One step in k multiplies the delay by eight. The dashed line marks effort 1 with a known bound.</div></div>
+<div style="min-width:0"><h3 id="replayTitle"></h3><p id="replayCompare"></p><p id="replayForce" class="jnote"></p></div>
+</div>
+<div class="shelf"><a class="pill" href="../index.html#r=11.14">Effort lower bound</a><a class="pill" href="../index.html#r=11.16">Known bound</a></div>
+<details><summary>Inspect the sampled history and every block</summary>
+<p>Starting with h = 2, the controller coasts h ticks and reads z. It then changes the signed input integral I to I − z clipped to [−1, 1], using one constant command over h ticks. The next block doubles h. The log stops at the last block sampled before 8D. All later commands vanish.</p>
+<div id="replayLog" style="font-size:14px;font-variant-numeric:tabular-nums"></div></details>
+</div>
+
+
+<div id="boundsPanel" class="box joint" aria-labelledby="boundTitle">
+  <div class="crumb"><span>Result map</span><a href="../index.html#r=11.13">11.13</a></div><div class="tag">11.13 · Cost of the complete transient</div>
+  <h2 id="boundTitle">How much does one common constant cost?</h2>
+  <p>Every admissible policy has a trial with position area at least VSⁿ/F and input area at least V. Compare the resulting bound with the simpler order estimate. Here V = QR₀, S = H + D + R₀ and F = 2ⁿ(n+1)!.</p>
+  <div class="bcInputs">
+   <label>Order n<input id="bn" type="number" value="2" min="1" max="10" step="1"></label>
+   <label>Grid H<input id="bh" type="number" value="1" min="0.01" max="100" step="any"></label>
+   <label>Delay D<input id="bd" type="number" value="4" min="0" max="1000" step="any"></label>
+   <label>Radius R₀<input id="br" type="number" value="1" min="0.01" max="100" step="any"></label>
+   <label>Cap Q<input id="bq" type="number" value="1" min="0.01" max="100" step="any"></label>
+   <label>Weight α<input id="bw" type="number" value="1" min="0" step="any"></label>
+  </div>
+  <div class="shelf"><button type="button" id="bExample">Example · n = 2</button><button type="button" id="bEquality">Equality in Cauchy</button><button type="button" id="bNoWeight">Zero weight</button>
+    </div>
+  <div role="status" id="bStatus"></div>
+  <div id="bView">
+    <div class="bcGrid"><div><b>Both area bounds</b><div>V √((Sⁿ/F)² + α)</div><strong id="bPair"></strong><div class="bcBar"><span></span></div></div>
+    <div><b>Common constant</b><div>cₙ V (Sⁿ + √α)</div><strong id="bScale"></strong><div class="bcBar"><span id="bFill"></span></div></div></div>
+    <p id="bDetails"></p>
+    <p class="muted">The bars compare lower bounds. Equality occurs at α = (Sⁿ/F²)² in this algebraic conversion. The exact optimal cost can be higher. Numerical evaluation uses floating point.</p>
+  </div>
+</div>
+
+<div id="scalarPanel" class="box joint" aria-labelledby="scTitle">
+  <div class="crumb"><span>Result map</span><a href="../index.html#r=11.13">11.13</a></div><div class="tag">Theorem 11.13 · Single integrator · Unknown delay bound</div>
+  <h2 id="scTitle">When can the controller trust a reading?</h2>
+  <p>Let the plant coast for h ticks. Read its position, then apply one constant command for h ticks. Double h and repeat. Once h covers the oldest possible reading, the sensor sees the current plateau. The next correction brings the plant to permanent rest.</p>
+  <div class="scControls">
+    <label>Initial y <input type="range" min="-1" max="1" step="0.125" value="0.75" id="scInitial"><output for="scInitial" id="scY"></output></label>
+    <label>Age bound D <input type="range" min="0" max="32" step="1" value="12" id="scDelay"><output for="scDelay" id="scD"></output></label>
+    <label>Sensor <select id="scMode"><option value="fixed">Constant delay</option><option value="vary">Changing ages</option></select></label>
+  </div>
+  <div class="shelf" style="margin-top:0">
+    <button id="scLate" type="button">Late reading</button>
+    <button id="scNow" type="button">Zero delay</button>
+    <button id="scZero" type="button">Zero state</button>
+  </div>
+  <p class="muted" id="scSetup"></p>
+  <div class="nvalues" id="scMetrics" role="status"></div>
+  <div class="scPlots">
+    <div><b style="color:#006962">Position y(t)</b><div id="scPath"></div><span class="muted">Diamonds show what the sensor reports at the sampling time.</span></div>
+    <div><b style="color:#a65008">Held command Ku(t)</b><div id="scForce"></div><span class="muted">Shading marks the first guaranteed correction. The dashed line marks its end.</span></div>
+  </div>
+  <p class="jnote" id="scNote" role="status"></p>
+  <details><summary>Inspect the readings and area bounds</summary>
+    <div id="scLog"></div>
+    <p>Each update projects I − z onto [−1, 1], where I is the signed cumulative command and z is the latest reading. The change in I divided by h gives the held command. A zero reading leaves I unchanged.</p>
+    <p id="scCheck"></p>
+    <p class="muted">The integral of |y| uses trapezoids split at zero crossings. The input area is the sum of absolute changes in I. The display checks these values against the analytic bounds. Lean verifies the general statements.</p>
+  </details>
+  <div class="shelf"><a class="pill" href="../index.html#r=11.13">Theorem 11.13</a><a class="pill" href="#experiment/replay">Adverse histories</a></div>
+</div>
+<div id="softPanel" class="box joint">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.9">11.9</a><a href="../index.html#r=11.10">11.10</a></div><div class="tag">Adaptive pulse · 36 exact-arithmetic runs</div>
+<h2>Can a smaller signal still reveal the delay?</h2>
+<p>Choose an initial position x. The history is constant at x, all higher derivatives start at zero and the sensor adds no noise. Here H = K = 1. In these runs reducing x scales down both the applied input and the threshold used to detect its echo.</p>
+<div class="shelf jointselect">
+<label>Order n<select id="softN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Initial position x<select id="softX"><option value="1">1</option><option value="0.001" selected>10⁻³</option><option value="0.000001">10⁻⁶</option><option value="0.000000001">10⁻⁹</option></select></label>
+<label>Measurement age<select id="softCase"><option value="0">Zero delay</option><option value="100.25" selected>Fixed · 100.25</option><option value="jitter">One late sample · x = 10⁻⁹</option></select></label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px;align-items:center;margin-top:18px">
+<div style="background:#f3f8fa;border-radius:10px;padding:12px;min-width:0">
+<div class="tag">First pulse · displacement from free motion</div>
+<div id="softCurve"></div><div class="muted" id="softScale"></div>
+</div>
+<div style="min-width:0"><h3 id="softHeadline"></h3><p id="softMove" style="font-size:14px;color:var(--slate);margin-top:7px"></p>
+<p id="softEvent" style="font-size:14px;margin-top:9px"></p></div>
+</div>
+<div class="jgrid" id="softStats" role="status"></div>
+<p class="jnote" id="softConclusion"></p>
+<p id="softEstimate" style="overflow-wrap:anywhere;font-size:14px"></p>
+<div class="shelf"><a class="pill" href="../index.html#r=11.10">Theorem 11.10</a><a class="pill" href="../index.html#r=11.11">Delay formula</a><a class="pill" href="#experiment/data">Data and scripts</a></div>
+<details><summary>Inspect the clock and the exact numbers</summary>
+<div id="softLog" style="font-size:14px;font-variant-numeric:tabular-nums"></div>
+<p class="muted">Each event uses rational arithmetic. Polynomial bounds cover whole holds. The displayed peak bounds coincide for these data. A restart can move the plant again after an apparent stop, so rest is measured from the final stop.</p></details>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--light)">
+<div class="around" style="margin-top:0"><h3>MIACE for one monotone move</h3>
+<label style="font-size:14px">Input weight α <select id="softAlpha"><option value="1" selected>1</option><option value="100">100</option><option value="10000">10 000</option><option value="1000000">1 000 000</option></select></label></div>
+<p style="color:var(--slate);font-size:14px">For a fixed displacement, increasing the hold duration m raises the normalized error area Aₑ. It lowers the normalized input area Aᵤ for orders above one. The score is Aₑ² + α Aᵤ². Changing α here compares three durations and leaves the simulated controller unchanged.</p>
+<div id="softAreas" style="display:grid;gap:8px;margin:12px 0;grid-template-columns:repeat(auto-fit,minmax(min(196px,100%),1fr))"></div>
+<p class="muted" id="softBest"></p>
+</div></div>
+<div class="box joint" id="decodePanel"><div class="crumb"><span>Result map</span><a href="../index.html#r=11.11">11.11</a></div><div class="tag">Corollary 11.11 · 56 independent tests</div>
+<h2>Recover a delay between ticks</h2>
+<p>After the probe ends at E, use n late readings to fit the free polynomial. Subtract it at E + jB. The last nonzero residual r gives the delay jB + (n! r / q)¹⁄ⁿ. Here A = 10⁻⁹ and q = A / Bⁿ. The free polynomial has degree n − 1. Samples from before B may contain arbitrary values.</p>
+<div class="shelf jointselect"><label>Order n<select id="decN"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Test delay<select id="decMode"><option value="0">0</option><option value="1">10⁻⁶</option><option value="2" selected>3B / 4</option><option value="3">B</option><option value="4">B + 1/9</option><option value="5">E − 10⁻⁶</option><option value="6">E</option></select></label></div>
+<div class="jgrid" id="decResult" style="overflow-wrap:anywhere" role="status"></div>
+<p class="jnote" id="decExplain"></p>
+<p style="font-size:14px">The 56 tests use exact rational samples. For E and its neighbourhood the calculation tests the readout alone, even if an alarm would cause a restart. In the full controller the estimate is updated until the last episode. A silent experiment with no probe cannot identify any delay.</p>
+<div class="shelf"><a class="pill" download="SoftSim.zip" href="data/SoftSim.zip">Python and exact tables</a><a class="pill" href="../index.html#r=11.11">Proof</a></div></div>
+<div class="box joint" id="noisePanel">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.11">11.11</a></div><div class="tag">Corollary 11.11 · 64 noisy readouts</div>
+<h2>How much noise can a small pulse tolerate?</h2>
+<p>For a constant delay no larger than E, choose the resolution a required of the delay interval. With B = n + 1 the largest measurement error covered by this bound is ε = A(a/B)ⁿ / (2 n! Γ). The readout uses this bound. The feedback uses no noise setting.</p>
+<div class="shelf jointselect">
+<label>Order n<select id="noiseN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Signal scale A<select id="noiseA"><option value="1">1</option><option value="0.000000001">10⁻⁹</option></select></label>
+<label>Resolution a<select id="noiseD"><option value="10">B / 10</option><option value="100">B / 100</option></select></label>
+<label>Delay and error pattern<select id="noiseMode"><option value="interior">3B / 4 · alternating</option><option value="crossing">B + a / 2 · adverse</option><option value="next">B + 2a · alternating</option><option value="boundary">a · worst signs</option></select></label>
+</div>
+<div class="jgrid" id="noiseStats" role="status"></div>
+<p class="jnote" id="noiseExplain"></p>
+<div id="noiseChart" style="max-width:760px;margin:14px auto 6px"></div>
+<p class="muted" id="noiseExact"></p>
+<p style="font-size:14px">The interval midpoint has worst absolute error a / 2 for independent bounded errors on the residuals. The interpolation step can correlate the errors, so this minimax statement applies to the residual model. The table uses the original measurement errors.</p>
+<div class="shelf"><a class="pill" href="../index.html#r=11.11">Read the proof</a><a class="pill" download="SoftSim.zip" href="data/SoftSim.zip">Download all cases</a></div>
+</div>
+<div id="registersPanel" class="box joint" style="overflow-wrap:anywhere">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.8">11.8</a></div><div class="tag">Theorem 11.8 · Inside the controller</div>
+<h2>How much must the controller remember?</h2>
+<p>Choose the order and inspect the first detector report. The compact and uncompressed controllers give identical commands on every observation stream. The count covers persistent real cells. Fixed design data, the clock, the launch index, logic bits and temporary arithmetic are separate.</p>
+<div class="shelf jointselect">
+<label>Order n <select id="regN" aria-label="Order of the integrator chain"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+<label>Phase <select id="regStage"><option value="early">Coarse sweeps</option><option value="active" selected>Fine correction</option></select></label></div>
+<p class="jnote" id="regCounts"></p>
+<div id="regCells" style="display:grid;gap:7px;max-width:680px"></div>
+<p id="regReuse"></p>
+<h3>What if the last reading changes?</h3>
+<p>Here B = H = Q = 1. The previous n readings are all 2. Add x to the newest one. The detector sees every entry in this window, although only n are saved between ticks. This is a sensor test with prescribed readings.</p>
+<div class="shelf jointselect"><label>Change x <input id="regChange" type="range" min="-100" max="100" step="1" value="50"></label>
+<button id="regBelow" type="button">0.49</button><button id="regEqual" type="button">0.50</button><button id="regAbove" type="button">0.51</button><button id="regNeg" type="button">−0.51</button></div>
+<div role="status" id="regResult" class="jnote"></div>
+<details><summary>Inspect all differences</summary><p>Subtract each entry from the next. The last row has one value. All calculations here use integer hundredths.</p><div id="regDiff" style="font-variant-numeric:tabular-nums;line-height:1.75"></div></details>
+<p>The strict test raises a flag only when |Δⁿz| &gt; 1/2. With this input Δⁿz = x at every order. A flag can be stored until the restart clock permits a response.</p>
+<div class="shelf"><a href="#experiment/restart" class="pill">Restart clock</a><a href="#experiment/joint" class="pill">56 runs</a></div>
+</div>
+
+<div id="restartPanel" class="box joint" style="overflow-wrap:anywhere">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.8">11.8</a></div><div class="tag">Theorem 11.8 · Restart clock</div>
+<h2>When do two motions first differ?</h2>
+<p>Run the same plant twice. In one run the first alarm triggers a restart. In the other, suppress the restart. Both start with unit position, constant past, zero initial derivatives and a unit marker on [1, n + 2). The sensor has a constant delay τ.</p>
+<div class="shelf jointselect">
+<label>Order n <select id="rstOrder"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>Delay τ <input type="range" min="0" max="20" value="0" id="rstLag" aria-label="Extra ticks beyond the marker end"></label>
+<strong id="rstTime"></strong><button type="button" id="rstEarly">Early alarm</button><button type="button" id="rstLate">Late alarm</button>
+</div>
+<p id="rstReason" class="jnote"></p>
+<div id="rstChart"></div><p role="status" id="rstText"></p>
+<p>The output first separates immediately after the restart. The plot marks the first <strong>sampled</strong> difference. With unit grid spacing, the first nonzero difference is 1/n! in both the position samples and the delayed observations.</p>
+<details><summary>Clock parameters and calculation</summary>
+<p>Here H = Q = B = 1. To isolate the clock we set C = 3n + 5 and use zero ordinary commands. The 56 runs of the complete controller have their own tuning. For this test the output before restart is 1 + ((t − 1)₊ⁿ − (t − n − 2)₊ⁿ)/n!. We test every window, including partial overlaps, using the strict threshold |Δⁿz| &gt; 1/2. A new marker adds (t − T)₊ⁿ/n! through its last tick. The downloadable comparison uses an independent Taylor recurrence in rational arithmetic.</p>
+</details>
+<div class="shelf"><a class="pill" download="Restart.csv" href="data/Restart.csv">105 cases · CSV</a><a class="pill" href="#experiment/joint">Complete controller</a></div>
+</div>
+
+<div id="jointPanel" class="box joint">
+<div class="crumb"><span>Result map</span><a href="../index.html#r=11.8">11.8</a></div><div class="tag">Theorem 11.8 · One law, two guarantees</div>
+<h2>How long does a delayed pulse take to return?</h2>
+<p>Keep the input at zero until the first nonzero reading. A full pulse then marks the motion. During the remaining corrections the cap is one quarter of full input. A late echo or a rejected vector schedules a restart.</p>
+<div class="shelf jointselect">
+<label>Order n <select id="jointN"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Slot multiplier <select id="jointDesign"><option value="theorem">Sufficient bound</option><option value="trial">Shorter trial</option></select></label>
+<label>Sensor record <select id="jointCase"><option value="D=0">Exact · no delay</option><option value="D=3/2">Exact · τ = 1.5</option><option value="D=13/2">Exact · τ = 6.5</option><option value="D=401/4" selected>Exact · τ = 100.25</option><option value="bias">Constant bias +1</option><option value="jitter">Variable ages and noise</option><option id="altPick" value="alternating">Alternating by block</option><option id="signPick" value="anchor_signs">Alternating anchors</option></select></label>
+</div>
+<p class="muted" id="jointDesc"></p>
+<div id="jointRead" class="jgrid" role="status"></div>
+<p id="jointText"></p><p id="jointProof" class="jnote"></p>
+<div class="shelf"><button type="button" id="jumpE">See the echo at 103</button><button type="button" id="jumpN">Try opposite anchor errors</button><button type="button" id="jumpJ">Try a false alarm</button></div>
+<div id="jointPeakGroup" hidden>
+<h3>Peak |y| by scale · ε = 1</h3>
+<p>Each row covers the entire continuous motion in one scale. The bar ends at the upper bound. The thin line marks one. Peak intervals use rational polynomials and outward rounding.</p>
+<div id="jointPeaks"></div></div>
+<details open><summary>Test the detector with a different delay</summary>
+<label>Delay τ in units of H <input type="range" min="0" max="200" value="100.25" step=".25" id="lagTest"></label>
+<strong id="lagShow"></strong><p id="lagExplain"></p>
+<p class="muted">This calculation checks the first full delayed window for a start at B = 1. A partial overlap may trigger an earlier flag. It leaves the simulated runs above unchanged.</p></details>
+<details><summary>Why does the gain equal one?</summary>
+<p>Save n readings from widely separated quiet intervals and compensate each for the holds applied since reception. Use their polynomial to estimate the shape, then translate it vertically to match the newest reading. At late times the leading part of every move lies between the two negated reading errors. If y is identically ε and the bias is −ε, all readings vanish and the position stays at ε. This realizes the lower bound.</p></details>
+<details><summary>What if the actuator rejects a correction?</summary>
+<p>Independent calculation for n = 1, no delay, no noise, H = K = 1, Q = 64, c = 384. The pulse adds 128B to position. A coarse hold can remove at most 6144B and the first active hold at most 24576B. A rejected coarse proposal already commits the law to a restart.</p>
+<label>Initial position in units of Q <select id="gateExample"><option>0</option><option>94</option><option>95</option><option>382</option><option>383</option><option selected>1000</option><option>10000000</option></select></label>
+<div id="gateLog"></div></details>
+<div class="shelf" id="jointNav"><a class="pill" href="../index.html#r=11.8">Theorem 11.8</a><a class="pill" href="#experiment/data">Data and scripts</a></div>
+</div>
+
+<div class="box" id="gatePanel"><div class="crumb"><span>Result map</span><a href="../index.html#r=5.2">5.2</a></div><div class="tag">Theorem 5.2 · Algebraic thresholds</div><h2>Which gains work for every fixed delay?</h2>
+<div class="shelf"><label>Order <select id="orderGain"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<label>Sampling <select id="gridGain"><option value="1">Whole periods</option><option value="3">Three phases</option><option value="2">Even ratio or real delay</option></select></label></div>
+<p id="rayValue" role="status" style="overflow-wrap:anywhere"></p><p>Each open decimal interval encloses the exact threshold. Every gain above it works. The threshold itself is included for all cases in this table.</p>
+<div class="shelf"><a href="../index.html#r=5.2" class="pill">Proof and assumptions</a></div></div>
+<div class="box" id="tracePanel"><div class="crumb"><span>Result map</span><a href="../index.html#r=11.7">11.7</a></div><div class="tag">Theorem 11.7 · Finite trajectories</div><h2>What happens before the limit?</h2>
+<div class="shelf"><label>Order <select id="orderAnchor"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<label>Scale <select id="stageAnchor"><option>5</option><option>8</option><option>11</option><option>15</option><option>18</option><option selected>21</option></select></label></div>
+<p>Alternating errors of magnitude one and ages between 0 and 5/2, in the experiment of Section 12. Each interval brackets the peak over every instant of the selected scale. The lower estimate uses slot endpoints, the upper estimate uses Bernstein coefficients.</p>
+<div id="peaks" role="status" style="overflow-wrap:anywhere"></div><p>The asymptotic guarantee is the same for either selector. The transient can be large.</p>
+<div class="shelf"><a class="pill" href="../index.html#r=11.7">Unit gain</a><a class="pill" href="#experiment/data">Data and scripts</a></div></div>
+<div class="box" id="schedulesPanel"><div class="crumb"><span>Result map</span><a href="../index.html#r=5.5">5.5</a><a href="../index.html#r=9.2">9.2</a></div><div class="tag">Table 2 · Matched comparison</div>
+<div class="around"><h2>One plant, four schedules</h2><select aria-label="Compare the four schedules" id="metric">
+<option value="plant_rest">Time to permanent rest</option><option value="channel_clear">Time to clear the channel</option>
+<option value="peak_abs_u">Peak absolute input</option><option value="peak_abs_y">Peak absolute position</option></select></div>
+<p>Double integrator with H = K = 1, initial state (3, −2), constant prehistory 3, exact output and delay 5/2. Bars are scaled to the largest value of each measure. The first two schedules have unrestricted input.</p>
+<div id="bars"></div><p id="annotation" role="status"></p><div class="shelf" id="matched"><a href="data/comparison.csv" id="raw-csv" class="pill" download="comparison.csv">Exact data CSV</a><a href="../index.html#r=9.2" class="pill">Time bound</a></div>
+</div>
+<div class="box" id="morePanel"><div class="tag">Experiments · 01</div><h2>Predictor and delay</h2>
+<p>Compare the measured response, the complete state and the effect of delay on the allowed gain.</p>
+<div class="shelf"><a href="predictors.html#cascade" class="pill">Positive cascade</a><a href="predictors.html#signed" class="pill">Signed response</a><a href="predictors.html#experiment" class="pill">Internal modes</a><a href="predictors.html#gain-test" class="pill">Gain and delay</a></div></div>
+<div class="box"><div class="tag">Experiments · 02</div><h2>Rest with a single delayed sensor</h2>
+<p>Compare free sweeps with the capped law. The older simulations use their original parameters. Refer to the v2 comparison table for runs with matched data.</p>
+<div class="shelf" id="exp-links"><a href="predictors.html#reset" class="pill">Uncapped sweeps</a><a href="control.html#sim/1" class="pill">Tight cap</a><a href="control.html#sim/2" class="pill">Time-varying delays</a><a href="control.html#sim/3" class="pill">Jitter and noise</a></div></div>
+<div class="box"><div class="tag">Experiments · 03</div><h2>Timing and measurement errors</h2>
+<p>Inspect the gain over a complete stage and vary the observation spacing, the growth rate of the clock and the amount of memory.</p>
+<div class="shelf"><a href="control.html#gain" class="pill">Two-window peak</a><a href="control.html#timing" class="pill">Timing and memory</a><a href="../index.html#r=11.5" class="pill">Preassigned timings</a><a href="../index.html#r=11.6" class="pill">Estimator bounds</a></div></div>
+<div class="box" id="dataPanel"><div class="tag">Experimental supplements</div><h2>Reproduce the numerical examples</h2>
+<p>The original experimental packages contain Python scripts, input data and tables. Their internal references follow the experiments in which the data first appeared. Use the result map and the linked PDF for current numbering. The browser plots illustrate the formulas. Exact comparisons have separate checks.</p>
+<div class="shelf"><a class="pill" href="data/Experiments.zip" download>Gains and trajectories</a><a class="pill" href="data/JointSim.zip" download>Fixed pulse</a><a class="pill" href="data/SoftSim.zip" download>Adaptive pulse</a><a class="pill" href="data/TotalSim.zip" download>Whole transient</a></div>
+<div class="shelf"><a href="../checks/README.md">Exact comparisons</a><a href="../index.html">Lean declarations by result</a></div></div></section></main>
+<dialog id="details"><form method="dialog"><button class="pill" style="float:right">Close</button></form><div class="tag">Lean 4.19 · Source module</div><a id="module" href="../Lean/Statements.csv"></a><h3 id="decl" style="margin-top:16px"></h3><pre id="type"></pre></dialog>
+<script src="data.js"></script><script src="experiments.js"></script></body></html>

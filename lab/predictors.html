@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictor signals · Numerical laboratory</title><style>
+:root{font:16px/1.53 "Source Sans 3","Segoe UI",sans-serif;color:#172c29;background:#faf9f4;--rule:#cbd2c8;--navy:#154942;--dim:#3d514b}
+*{box-sizing:border-box}body{margin:0}main,header>div{max-width:70rem;margin:0 auto;padding:1.6rem 2rem}header{background:#193d37;color:#fff}
+header h1{font:normal clamp(2rem,5vw,3.5rem)/1.15 "STIX Two Text",Georgia,serif;max-width:14.2rem;margin:.15em 0}
+header p{max-width:35.3rem;color:#ecf3ed;margin:.25rem 0 1.1rem}nav{display:flex;gap:1.3rem;flex-wrap:wrap}nav a{color:white}
+.project-links{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;align-items:center;margin:.9rem 0 1.2rem}
+.project-links a{color:#fff}.project-links a:first-child{color:#183d37;background:#edf3e9;text-decoration:none;border:1px solid #fff;border-radius:3px;padding:.32rem .75rem;font-weight:600}
+@media print{.project-links{display:none}}
+a{color:#154b80;text-underline-offset:3px}h2{font:normal clamp(1.55rem,3vw,2.15rem)/1.18 "STIX Two Text",Georgia,serif;margin:.18rem 0 .65rem}p{max-width:44.5rem;margin:.6rem 0}
+section{padding:1rem 0 1.4rem;border-bottom:1px solid var(--rule);scroll-margin-top:1rem}label{font-weight:600}select{font:inherit;padding:.4rem .4rem;background:white;border:1px solid #81928b;border-radius:3px;color:#152d29}
+select:focus,input:focus,a:focus{outline:3px solid #ae6410;outline-offset:2px}.tools select{max-width:100%;min-width:0}.tools{display:flex;align-items:center;gap:.8em;flex-wrap:wrap;margin:.9em 0}.wide{overflow-x:auto}table{border-collapse:collapse;text-align:left;width:100%;min-width:35em}
+th,td{border-top:1px solid var(--rule);padding:.65rem .6rem;vertical-align:top}thead th{background:#e9eee6;border-bottom:2px solid #667e74}tbody th{white-space:nowrap}td:first-child,th:first-child{padding-left:.4rem}td:last-child{min-width:9rem}
+small{display:block;font-size:.91rem;color:var(--dim);font-weight:400;max-width:37.6rem}strong{font-weight:600}#lab{background:#edf1e8;padding:1rem 1.3rem}#values{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0}
+#values div{margin:0;border-top:1px solid #9dafa4;padding:.45rem 0}dt{color:#314a42;font-size:.95rem}dd{font:normal 1.4rem Georgia,serif;margin:.25em 0 0}
+ul{line-height:1.7}code{font-size:.94em;color:#26443e}
+@media(max-width:36rem){main,header>div{padding:1rem}tbody td:nth-child(2){min-width:16rem}}
+@media print{header{background:none;color:#142c28}header p,nav a{color:inherit}nav,.tools{display:none}th,td{padding:.3rem}section{break-inside:auto}tr{break-inside:avoid}}
+details{max-width:37rem}summary{cursor:pointer;color:#285e51}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;font-size:.81rem}details a{overflow-wrap:anywhere}
+.scope-review{max-width:43.3rem;margin:.8rem 0}.scope-review h3{margin:1rem 0 .2rem;font-size:1.08rem}.scope-review code{overflow-wrap:anywhere}.scope-review summary{font-weight:600}
+#cascade-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem 1rem;margin:1.1rem 0}#cascade-form label{display:grid;align-content:start;gap:.3rem;font-size:.95rem}#cascade-form input,#cascade-form select{min-width:0;width:100%;font:inherit;color:#172c29;border:1px solid #81928b;border-radius:3px;padding:.42rem;background:white}#cascade-form input:disabled{background:#e8eae5;color:#59645b}#cascade-form .mode{grid-column:span 2}#cascade-plot{display:block;width:100%;height:220px}#cascade-display figure{margin:.8rem 0;padding:.6rem;background:white;border:1px solid var(--rule)}#cascade-display dl{display:flex;flex-wrap:wrap;gap:.6rem 2rem}#cascade-display dl div{border-top:1px solid var(--rule);padding:.3rem 0}#cascade-error{color:#813616}#cascade-fast{border:1px solid #44695c;color:#214e3f;background:#eef3ed;padding:.4rem .7rem;border-radius:3px;cursor:pointer;font:inherit}#cascade-fast:focus-visible{outline:3px solid #ae6410;outline-offset:2px}#cascade-display figcaption{font-size:.92rem;margin:0 .6rem .45rem}#cascade-display [data-line]{white-space:nowrap}#cascade-display [data-line]::before{content:"";display:inline-block;width:1.6em;margin-right:.4em;vertical-align:middle;border-top:3px solid #197247}#cascade-display [data-line="plant"]::before{border-top:3px dashed #306099}
+@media(max-width:36rem){#cascade-form .mode{grid-column:auto}}@media print{#cascade-form{display:none}}
+
+#source-dialog{box-sizing:border-box;width:min(64rem,95vw);max-height:90vh;padding:1rem 1.25rem;border:1px solid #718a81;background:#fffef9;color:#172c29;overflow:hidden}
+#source-dialog::backdrop{background:#102e27a8}.source-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}.source-top h2{font-size:clamp(1.05rem,2.4vw,1.5rem);overflow-wrap:anywhere}
+.source-top button{font:inherit;padding:.25rem .65rem;cursor:pointer}#source-code{overflow:auto;max-height:64vh;white-space:pre;tab-size:2;margin:.5rem 0;font: .87rem/1.5 ui-monospace,monospace;text-align:left}#source-code mark{background:#ffde9a;color:#202720}
+@media print{#source-dialog{display:none}}.signal-plots {
+  margin: 1.4rem 0 .45rem;
+  padding: .9rem clamp(.54rem, 1.8vw, 1.25rem) 1rem;
+  border: 1px solid #c0cfc5;
+  border-radius: 4px;
+  background: #fffefa;
+  color: #172c29;
+  min-width: 0;
+}
+.signal-plots h3 { margin: 0 0 .35rem; font: normal 1.42rem/1.26 "STIX Two Text", Georgia, serif; }
+.signal-plots p { max-width: 48.4rem; margin: .45rem 0; }
+.signal-plots .signal-legend { display: flex; flex-wrap: wrap; gap: .22rem 1rem; margin: .6rem 0 .2rem; font-size: .9rem; }
+.signal-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.signal-legend i { width: 1.45rem; height: 0; border-top: 3px solid #15655d; }
+.signal-legend .sig-u { border-color: #9c4124; }
+.signal-legend .sig-r { border-top: 2px dashed #645c76; }
+.signal-legend .sig-m { width: .5rem; height: .5rem; border: 1.6px solid #255487; border-radius: 50%; }
+.signal-plots .signal-canvas { display: block; width: 100%; max-width: none; height: 23rem; background: #fffefa; cursor: crosshair; }
+.signal-plots .signal-time { box-sizing: border-box; display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; }
+.signal-plots .signal-time label { font-size: .92rem; }
+.signal-plots .signal-time input { flex: 1; min-width: 5rem; width: auto; margin: .3rem .25rem; accent-color: #155e54; }
+.signal-plots .signal-readout { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin: .2rem 0; font-variant-numeric: tabular-nums; color: #253e37; font-size: .93rem; }
+.signal-plots .signal-events { margin-top: .55rem; }
+.signal-plots .signal-events ol { margin: .4rem 0; padding-left: 1.8rem; font-size: .93rem; }
+.signal-plots .signal-status { border-left: 3px solid #9c4124; padding-left: .6rem; }
+@media (max-width: 36rem) {
+  .signal-plots .signal-canvas { height: 21rem; }
+  .signal-plots .signal-readout { gap: .15rem .75rem; }
+}
+@media print {
+  .signal-plots { break-inside: avoid; }
+  .signal-plots .signal-time, .signal-plots .signal-readout { display:none; }
+}
+
+.signal-experiment{margin:1.55rem 0 .35rem;padding-top:.85rem;border-top:1px solid var(--rule)}
+.signal-experiment>h3{margin:.25rem 0;font:600 1.16rem/1.35 "Source Sans 3","Segoe UI",sans-serif}
+.signal-tip{color:#3a514a}.signal-settings{display:flex;flex-wrap:wrap;gap:.65rem 1rem;margin:.75rem 0 1rem;align-items:end}
+.signal-settings label{display:grid;gap:.2rem;max-width:100%;font-size:.94rem}.signal-settings select,.signal-settings input{font-size:1rem}
+.signal-settings input{max-width:7rem;padding:.38em .45em}.signal-settings button{font:inherit;padding:.45em .65em;cursor:pointer}
+
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#132f47;background:#f4f8fa;overflow-wrap:anywhere}
+header{background:#112f47!important;color:white;border-bottom:4px solid #48b9b0}
+header h1{font:650 clamp(23px,3vw,34px)/1.2 system-ui,sans-serif;max-width:none;letter-spacing:-.03em}
+header .over{font-size:11px;color:#99e2d9;font-weight:650;letter-spacing:.11em;text-transform:uppercase}
+nav.subnav{position:sticky;top:0;z-index:200;display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px max(16px,calc((100vw - 1060px)/2));background:#fff;border-bottom:1px solid #c9dce4}
+nav.subnav a{font-size:14px;color:#026c64!important;text-decoration:none;font-weight:600;white-space:nowrap}nav.subnav a:hover{text-decoration:underline}
+section[id]{scroll-margin-top:94px} .localrefs{font-size:14px;margin:12px 0}.localrefs a{color:#026c64;font-weight:600}
+@media(max-width:600px){nav.subnav{gap:6px 11px}nav.subnav a{font-size:13px}section[id]{scroll-margin-top:98px}}
+
+:root{--navy:#026c64;--rule:#d8e6e9;--dim:#455d71}
+h2,h3{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:-.02em}
+section{margin:0 0 16px;padding:22px;border:1px solid #dfeaed;border-radius:12px;background:white}main{padding-top:16px}
+input,select,button,label{min-width:0;max-width:100%}#signal-start{display:inline-block;color:#026c64;background:#e8f5f2;padding:8px 12px;text-decoration:none;border-radius:7px;font-size:14px}
+@media(max-width:600px){main{padding-inline:10px}section{padding:14px}}
+select,#cascade-form select,.side select,.fields select,.tInputs select{font-family:Arial,sans-serif!important;line-height:1.35!important;min-height:38px!important;height:40px!important;padding-block:2px!important;text-overflow:ellipsis}header .hero h1{font-family:system-ui,sans-serif!important;font-weight:650!important;font-size:clamp(23px,3vw,34px)!important}</style></head><body>
+<header><div><div class="over">Numerical laboratory · L. P. Tomov</div><h1>Predictor signals</h1></div></header>
+<nav class="subnav"><a href="index.html">← Laboratory</a><a href="../index.html">Map</a><a href="#cascade">Cascade</a><a href="#signed">Signed</a><a href="#experiment">Modes</a><a href="#gain-test">Gain</a><a href="#reset">Reset</a></nav>
+<main><a href="#signals-cascade" id="signal-start">Simulate the 2007 example</a>
+<section id="cascade"><div class="localrefs">Result map &nbsp; <a href="../index.html#r=3.3">3.3</a> &nbsp; <a href="../index.html#r=3.4">3.4</a> &nbsp; <a href="../index.html#r=H.3">H.3</a></div><h2>Does one predictor work for every positive cascade?</h2>
+<p>Choose the time constants of a series of first-order lags. The predictor receives one sample of the delayed output per period. The sampling phase is the fraction of a hold interval elapsed when that output was produced. For a fixed phase, adding a whole period of transport delay leaves the return magnitude unchanged.</p>
+<form id="cascade-form"><label class="mode" for="cascade-setting">Predictor setting<select id="cascade-setting"><option value="optimal">First-order model, calibrated to K</option><option value="historical">2007 model, calibrated to K</option><option value="original">2007 model, unit nominal gain</option></select></label>
+<label for="cascade-times">Time constants, seconds<input id="cascade-times" type="text" value="1.5, 2, 4" autocomplete="off" spellcheck="false"></label>
+<label for="cascade-k">Physical DC gain K<input id="cascade-k" type="number" step="any" min="0.01" max="10" value="1"></label>
+<label for="cascade-period">Hold period H, seconds<input id="cascade-period" type="number" step="any" min="0.01" max="100" value="5"></label>
+<label for="cascade-phase">Measurement phase θ<input id="cascade-phase" type="number" step="any" min="0" max="0.9999999999" value="0.4"></label></form>
+<button type="button" id="cascade-fast">Load a fast lag with K = 1.46 and the original model</button>
+<p id="cascade-error" aria-live="polite"></p>
+<div id="cascade-display"><dl aria-live="polite"><div><dt>Plant order</dt><dd id="cascade-order"></dd></div><div><dt>Sampled return peak</dt><dd id="cascade-peak"></dd></div><div><dt>Peak frequency on grid</dt><dd id="cascade-location"></dd></div><div><dt>Return at DC</dt><dd id="cascade-dc"></dd></div></dl>
+<figure><canvas id="cascade-plot" role="img" aria-label="Plant magnitude divided by its DC gain and actual feedback return magnitude from zero frequency to Nyquist; sampled peak and DC values are listed above."></canvas><figcaption><span data-line="plant">Normalized plant |P<sub>θ</sub>|/K</span>   <span data-line="return">Feedback return |P<sub>θ</sub>U|</span></figcaption></figure>
+<p id="cascade-bound"></p></div>
+<p>The curves use the held state transition and 1,025 equally spaced frequencies. The computed peak is a grid estimate. For the mathematical bounds, see <a href="../index.html#r=3.3">the first-order design</a> and <a href="../index.html#r=3.4">the original setting and sharp gain threshold</a>.</p><div class="signal-experiment" id="signals-cascade"><h3>Output and applied control</h3><p class="signal-tip">Set the transport delay to τ = (ν − θ)H. To add one full controller period, increase ν by one and keep θ fixed.</p><div class="signal-settings"><label for="sig-cascade-periods">Delay index ν<input id="sig-cascade-periods" type="number" value="1" min="0" max="96" step="1"></label><label for="sig-cascade-frames">Controller periods to display<select id="sig-cascade-frames"><option value="16">16</option><option value="40" selected>40</option><option value="120">120</option><option value="400">400</option></select></label><button id="sig-benchmark" type="button">Load the 2007 example · 4 s delay</button></div><div id="sig-cascade-plot"></div></div></section>
+<section id="signed"><div class="localrefs">Result map &nbsp; <a href="../index.html#r=3.5">3.5</a></div><h2>What changes when the impulse response changes sign?</h2>
+<p>The plant P<sub>λ</sub>(s) = 1/(s+1) + λs/(s+1)² has DC gain one for every λ. Increasing λ changes the transient while the plant stays stable. Compare the gain a = 1/5 from the positive-cascade design with the plant-dependent gain from <a href="../index.html#r=3.5">the signed-response theorem</a>.</p>
+<div class="tools"><label for="signed-lambda">Transient weight λ</label><input id="signed-lambda" type="range" min="0" max="100" value="8" step="0.5"><output for="signed-lambda" id="signed-value"></output></div>
+<p aria-live="polite">At a = 1/5 the sampled peak is <strong id="signed-fixed"></strong>. With the moment-based gain a = <strong id="signed-gain"></strong> it is <strong id="signed-tuned"></strong>.</p>
+<p>The comparison uses H = 1, θ = 0 and 1,025 frequencies. The impulse response is (1 + λ − λt)e<sup>−t</sup>. Its absolute moments satisfy L ≤ 1 + 2λ and M₂ ≤ 5 + 16λ. Using these upper bounds in the tuning formula guarantees an exact peak of 1/2 for every phase.</p><div class="signal-experiment" id="signals-signed"><h3>Output and applied control</h3><p class="signal-tip">Here θ = 0 and H = 1, so ν is the transport delay in controller periods.</p><div class="signal-settings"><label for="sig-signed-periods">Delay index ν<input id="sig-signed-periods" type="number" value="1" min="0" max="96" step="1"></label><label for="sig-signed-setting">Predictor gain<select id="sig-signed-setting"><option value="fixed">Fixed, a = 1/5</option><option value="tuned" selected>Plant-dependent gain</option></select></label><label for="sig-signed-frames">Controller periods to display<select id="sig-signed-frames"><option value="40">40</option><option value="200" selected>200</option><option value="600">600</option><option value="2500">2500</option></select></label></div><div id="sig-signed-plot"></div></div></section>
+<section id="experiment"><div class="localrefs">Result map &nbsp; <a href="../index.html#r=4.1">4.1</a> &nbsp; <a href="../index.html#r=5.1">5.1</a></div><h2>Which poles can a step response miss?</h2>
+<p>Choose an integrator order, a rate ratio and a delay in fast samples. With a synchronized initial state, the reduced response can decay even when a mismatch between plant and model persists. Compare that hidden block with the poles after fast local output injection.</p>
+<div id="lab"><div class="tools"><label for="case">Checked configuration</label><select id="case"><option value="0">Order 1, rate ratio 1, delay 0</option>
+<option value="1">Order 2, rate ratio 3, delay 0</option>
+<option value="2">Order 2, rate ratio 3, delay 1</option>
+<option value="3">Order 2, rate ratio 3, delay 2</option>
+<option value="4">Order 2, rate ratio 3, delay 3</option>
+<option value="5">Order 2, rate ratio 3, delay 7</option>
+<option value="6" selected>Order 4, rate ratio 1, delay 12</option>
+<option value="7">Order 4, rate ratio 3, delay 4</option>
+<option value="8">Order 4, rate ratio 3, delay 8</option>
+<option value="9">Order 4, rate ratio 3, delay 12</option></select></div>
+<dl id="values" aria-live="polite"><div><dt>Reduced spectral radius</dt><dd id="reduced"></dd></div><div><dt>Full, without injection</dt><dd id="unrepaired"></dd></div><div><dt>Full, with injection</dt><dd id="repaired"></dd></div></dl>
+<p id="phase"></p><p id="modes"></p></div>
+<p>In each configuration the independent calculation checks the characteristic polynomials exactly and follows both implementations for five frames from mismatched initial states. Spectral radii other than the unrepaired unit pole are numerical. The general proof is in the preprint.</p>
+<div class="signal-experiment" id="signals-chain"><h3>Output and applied control</h3><p class="signal-tip">Start with a mismatch between plant and model. Switch the local correction on or off for the same initial conditions.</p><div class="signal-settings"><label for="sig-chain-setting">Local model correction<select id="sig-chain-setting"><option value="free" selected>Off</option><option value="injected">On</option></select></label><label for="sig-chain-frames">Controller periods to display<select id="sig-chain-frames"><option value="16">16</option><option value="64" selected>64</option><option value="160">160</option><option value="400">400</option></select></label></div><div id="sig-chain-plot"></div></div></section>
+<section id="gain-test"><div class="localrefs">Result map &nbsp; <a href="../index.html#r=5.1">5.1</a> &nbsp; <a href="../index.html#r=5.2">5.2</a> &nbsp; <a href="../index.html#r=5.3">5.3</a> &nbsp; <a href="../index.html#r=5.4">5.4</a> &nbsp; <a href="../index.html#r=F.1">F.1</a></div><h2>Which delays work at a fixed gain?</h2>
+<p>Select a plant and a fixed controller, then vary the delay. The synchronized examples use a local measurement for the observer. The delayed-only examples include an integrator and a first-order plant with a strictly unstable pole.</p>
+<div class="tools"><label for="gain-case">Plant and feedback</label><select id="gain-case"><option value="0">One integrator, q = 1/8, one rate</option><option value="1">One integrator, q = 1/6, two fast samples per update</option><option value="2">Two integrators, q = 19/16, one rate</option><option value="3">Two integrators, q = 19/16, two fast samples per update</option><option value="4">Only a delayed sensor, one integrator, static gain 1/2</option><option value="5">Unstable first-order plant, delayed output alone</option></select>
+<label for="gain-delay">Delay in fast ticks</label><input id="gain-delay" type="number" min="0" max="96" step="1" value="9"></div>
+<p id="gain-decision" aria-live="polite"></p><p id="gain-family"></p>
+<p>The displayed pole test uses exact integer Schur recursion at the selected delay. In the synchronized examples the observer poles are chosen inside the unit disk.</p><div class="signal-experiment" id="signals-gain"><h3>Output and applied control</h3><p class="signal-tip">The delay and gain are taken from the selection above. The plot follows one initial condition over the chosen time interval.</p><div class="signal-settings"><label for="sig-gain-frames">Controller periods to display<select id="sig-gain-frames"><option value="32">32</option><option value="96" selected>96</option><option value="256">256</option><option value="1000">1000</option></select></label></div><div id="sig-gain-plot"></div></div></section>
+<section id="reset"><div class="localrefs">Result map &nbsp; <a href="../index.html#r=5.5">5.5</a></div><h2>Can a delayed measurement guide a reset?</h2>
+<p>A double integrator starts with position 3 and velocity −2. Its controller reads the delayed position twice, one tick apart, while holding the input at zero. It extrapolates those readings and applies two commands to bring that prediction to rest. A stage repeats the procedure twice, then coasts to clear the channel.</p>
+<div class="tools"><label for="reset-delay">True sensor delay in command periods</label><select id="reset-delay"><option value="0">0</option><option value="1">1/2</option><option value="2" selected>5/2</option><option value="3">4</option></select></div>
+<p>The controller uses the same schedule for every selection. Once its quiet waiting time reaches the true delay, the first sweep clears the velocity and the second clears the position. Each pair below gives the physical position and velocity.</p>
+<div id="reset-results" aria-live="polite"></div><div class="signal-experiment" id="signals-reset"><h3>Output and applied control</h3><p class="signal-tip">The dots mark when the two delayed measurements in each sweep reach the controller.</p><div id="sig-reset-plot"></div></div></section>
+</main>
+<script type="application/json" id="data">[{"n":"1","m":"1","d":"0","q":"8","j":"0","nu":"0","full_states":"3","redundant_zero_modes":"0","unrepaired_unit_modes":"1","max_phase_gain_grid":"0.515388203","gain_bound":"0.666666667","reduced_radius":"0.460495713","repaired_full_radius":"0.500000000","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"2","m":"3","d":"0","q":"16","j":"0","nu":"0","full_states":"5","redundant_zero_modes":"0","unrepaired_unit_modes":"2","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.642538842","repaired_full_radius":"0.642538842","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"2","m":"3","d":"1","q":"16","j":"2","nu":"1","full_states":"6","redundant_zero_modes":"0","unrepaired_unit_modes":"2","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.692443345","repaired_full_radius":"0.692443345","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"2","m":"3","d":"2","q":"16","j":"1","nu":"1","full_states":"7","redundant_zero_modes":"1","unrepaired_unit_modes":"2","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.730931364","repaired_full_radius":"0.730931364","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"2","m":"3","d":"3","q":"16","j":"0","nu":"1","full_states":"8","redundant_zero_modes":"2","unrepaired_unit_modes":"2","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.760976915","repaired_full_radius":"0.760976915","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"2","m":"3","d":"7","q":"16","j":"2","nu":"3","full_states":"12","redundant_zero_modes":"4","unrepaired_unit_modes":"2","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.835508591","repaired_full_radius":"0.835508591","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"4","m":"1","d":"12","q":"64","j":"0","nu":"12","full_states":"21","redundant_zero_modes":"0","unrepaired_unit_modes":"4","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.953352588","repaired_full_radius":"0.953352588","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"4","m":"3","d":"4","q":"64","j":"2","nu":"2","full_states":"13","redundant_zero_modes":"2","unrepaired_unit_modes":"4","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.836040691","repaired_full_radius":"0.836040691","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"4","m":"3","d":"8","q":"64","j":"1","nu":"3","full_states":"17","redundant_zero_modes":"5","unrepaired_unit_modes":"4","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.875080367","repaired_full_radius":"0.875080367","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"},{"n":"4","m":"3","d":"12","q":"64","j":"0","nu":"4","full_states":"21","redundant_zero_modes":"8","unrepaired_unit_modes":"4","max_phase_gain_grid":"0.500000000","gain_bound":"0.666666667","reduced_radius":"0.899176410","repaired_full_radius":"0.899176410","unrepaired_full_radius":"1","exact_characteristic_identity":"pass","five_mismatched_frames":"pass"}]</script>
+<script>
+const el = id => document.getElementById(id);
+const configs = JSON.parse(el('data').textContent);
+function showCase() {
+  const r = configs[Number(el('case').value)];
+  el('reduced').textContent = Number(r.reduced_radius).toFixed(7);
+  el('unrepaired').textContent = r.unrepaired_full_radius;
+  el('repaired').textContent = Number(r.repaired_full_radius).toFixed(7);
+  el('phase').textContent = 'Gain q = ' + r.q + '. The returning measurement selects phase j = ' + r.j +
+    ' and a delay of ' + r.nu + ' whole controller frame' + (r.nu === '1' ? '.' : 's.');
+  el('modes').textContent = 'The unrepaired mismatch block has eigenvalue 1 with multiplicity ' +
+    r.unrepaired_unit_modes + '. The chronological delay register contributes ' +
+    r.redundant_zero_modes + ' additional zero eigenvalue' + (r.redundant_zero_modes === '1' ? '.' : 's.');
+}
+el('case').addEventListener('change',showCase);
+showCase();
+</script>
+<script type="application/json" id="gain-data">[{"system": "synchronized", "order": 1, "ratio": 1, "gain": "1/8", "delay": 9, "stable": false, "title": "One integrator, q = 1/8, one rate", "family": "The phase gain exceeds one over a frequency interval. At nine fast ticks the exact closed polynomial already fails the Schur test."}, {"system": "synchronized", "order": 1, "ratio": 2, "gain": "1/6", "delay": 18, "stable": true, "title": "One integrator, q = 1/6, two fast samples per update", "family": "At the exact threshold the zero phase attains unit gain. Its return phase cannot match any whole-frame delay. The other phase has strictly smaller gain at that frequency. Every fixed delay is stable."}, {"system": "synchronized", "order": 2, "ratio": 1, "gain": "19/16", "delay": 14, "stable": true, "title": "Two integrators, q = 19/16, one rate", "family": "A rational Sturm calculation proves that the frequency gap is positive over the whole frequency interval. The opened loop is Schur. Every fixed delay is stable."}, {"system": "synchronized", "order": 2, "ratio": 2, "gain": "19/16", "delay": 27, "stable": false, "title": "Two integrators, q = 19/16, two fast samples per update", "family": "The extra half-frame phase changes the conclusion. At 1 − cos(ω) = 2/3 the squared-modulus gap is −49/9216. At 27 fast ticks exact Schur recursion fails and the polynomial has no unit-circle root, so a pole lies strictly outside."}, {"system": "delayed", "order": 1, "ratio": 1, "gain": "1/2", "delay": 3, "stable": false, "title": "Only a delayed sensor, one integrator, static gain 1/2", "family": "With u = −y/2 the characteristic polynomial is Zᴰ(Z − 1) + 1/2. Strict Schur stability requires D + 1 \u003c 4 by its logarithmic derivative at one. Exact recursion gives stability for delays 0, 1 and 2."}, {"title": "Unstable first-order plant, delayed output alone", "system": "unstable", "ratio": 1, "gain": "3/2", "delay": 0, "family": "For P(s) = 1/(s−1) and H = ln 2, the held plant obeys y[k+1] = 2y[k] + u[k]. With u[k] = −(3/2)y[k−d], the characteristic is 2z^(d+1) − 4z^d + 3. At zero delay the pole is 1/2. For every d ≥ 1 the product of the pole moduli is 3/2."}]</script>
+<script type="application/json" id="reset-data">[{"delay": "0", "stages": [{"guard": 0, "after": [["0", "0"], ["0", "0"]], "settled": ["0", "0"], "end": 8}, {"guard": 1, "after": [["0", "0"], ["0", "0"]], "settled": ["0", "0"], "end": 19}]}, {"delay": "1/2", "stages": [{"guard": 0, "after": [["11", "4"], ["-5/8", "-7/8"]], "settled": ["-5/8", "-7/8"], "end": 8}, {"guard": 1, "after": [["-7/16", "0"], ["0", "0"]], "settled": ["0", "0"], "end": 19}, {"guard": 2, "after": [["0", "0"], ["0", "0"]], "settled": ["0", "0"], "end": 33}]}, {"delay": "5/2", "stages": [{"guard": 0, "after": [["-9", "0"], ["3/2", "21/8"]], "settled": ["3/2", "21/8"], "end": 8}, {"guard": 1, "after": [["-819/128", "-147/32"], ["7653/1024", "3453/512"]], "settled": ["14559/1024", "3453/512"], "end": 19}, {"guard": 2, "after": [["17265/1024", "0"], ["85113/8192", "28371/8192"]], "settled": ["141855/8192", "28371/8192"], "end": 33}, {"guard": 3, "after": [["141855/16384", "0"], ["0", "0"]], "settled": ["0", "0"], "end": 50}, {"guard": 4, "after": [["0", "0"], ["0", "0"]], "settled": ["0", "0"], "end": 70}]}, {"delay": "4", "stages": [{"guard": 0, "after": [["-12", "0"], ["-7", "2"]], "settled": ["-7", "2"], "end": 8}, {"guard": 1, "after": [["15", "2"], ["20", "0"]], "settled": ["20", "0"], "end": 19}, {"guard": 2, "after": [["3", "1"], ["24", "39/4"]], "settled": ["87/2", "39/4"], "end": 33}, {"guard": 3, "after": [["39", "0"], ["1395/16", "465/16"]], "settled": ["1395/8", "465/16"], "end": 50}, {"guard": 4, "after": [["465/4", "0"], ["0", "0"]], "settled": ["0", "0"], "end": 70}, {"guard": 5, "after": [["0", "0"], ["0", "0"]], "settled": ["0", "0"], "end": 93}]}]</script>
+<script>/* Coefficients in ascending powers of Z; all Schur tests use integers. */
+function greatestCommonDivisor(a, b) {
+  a = a < 0n ? -a : a;
+  b = b < 0n ? -b : b;
+  while (b !== 0n) [a, b] = [b, a % b];
+  return a;
+}
+
+function closedPolynomial(example, delay) {
+  if (example.system === "unstable") {
+    const coefficients = Array(delay + 2).fill(0n);
+    coefficients[delay + 1] = 2n;
+    coefficients[delay] -= 4n;
+    coefficients[0] += 3n;
+    return coefficients;
+  }
+  if (example.system === "delayed") {
+    const coefficients = Array(delay + 2).fill(0n);
+    coefficients[0] = 1n;
+    coefficients[delay] -= 2n;
+    coefficients[delay + 1] = 2n;
+    return coefficients;
+  }
+  const frames = Math.ceil(delay / example.ratio);
+  const phase = BigInt(frames * example.ratio - delay), ratio = BigInt(example.ratio);
+  const [num, den] = example.gain.split("/").map(BigInt);
+  let binomial, scale, numerator;
+  if (example.order === 1) {
+    binomial = [1n, -2n, 1n];
+    scale = ratio;
+    numerator = [ratio - phase, phase];
+  } else {
+    binomial = [-1n, 3n, -3n, 1n];
+    scale = 2n * ratio ** 2n;
+    numerator = [(ratio - phase) ** 2n, ratio ** 2n + 2n*phase*(ratio - phase), phase ** 2n];
+  }
+  const opened = binomial.map(coefficient => coefficient * scale * den);
+  opened[opened.length-1] += 2n * num * scale;
+  const full = [...Array(frames).fill(0n), ...opened];
+  numerator.forEach((value, k) => {full[k+1] -= num * value;});
+  return full;
+}
+
+function schurDecision(coefficients) {
+  let row = [...coefficients];
+  while (row.length > 1) {
+    const last = row.length - 1, high = row[last], low = row[0];
+    if (high*high <= low*low) return false;
+    const reduced = Array.from({length: last}, (_, k) => high*row[k+1] - low*row[last-k-1]);
+    const divisor = reduced.reduce(greatestCommonDivisor, 0n);
+    row = reduced.map(x => x / divisor);
+  }
+  return row[0] !== 0n;
+}
+
+function showGainDelay() {
+  const example = gainCases[Number(document.getElementById("gain-case").value)];
+  const count = document.getElementById("gain-delay").valueAsNumber;
+  const message = document.getElementById("gain-decision");
+  document.getElementById("gain-family").textContent = example.family;
+  if (!Number.isInteger(count) || count < 0 || count > 96) {
+    message.textContent = "Enter a whole number between 0 and 96.";
+    return;
+  }
+  const frames = Math.ceil(count / example.ratio);
+  const phase = frames*example.ratio - count;
+  const stable = schurDecision(closedPolynomial(example, count));
+  const result = stable ? "All poles lie inside the unit disk." : "At least one pole lies on or outside the unit circle.";
+  message.textContent = "Phase " + phase + "/" + example.ratio + ", " + frames +
+      (frames === 1 ? " whole frame. " : " whole frames. ") + result;
+}
+
+const gainCases = JSON.parse(document.getElementById("gain-data").textContent);
+const gainChooser = document.getElementById("gain-case");
+function chooseGainCase() {
+  document.getElementById("gain-delay").value = gainCases[Number(gainChooser.value)].delay;
+  showGainDelay();
+}
+gainChooser.addEventListener("change", chooseGainCase);
+document.getElementById("gain-delay").addEventListener("input", showGainDelay);
+chooseGainCase();
+
+
+const resetCases = JSON.parse(document.getElementById("reset-data").textContent);
+function showReset() {
+  const example = resetCases[Number(document.getElementById("reset-delay").value)];
+  const table = document.createElement("table"), body = table.createTBody();
+  const header = table.createTHead().insertRow();
+  ["Waiting ticks", "After first sweep", "After second sweep", "After final coast", "End of stage (tick)"].forEach(label => {
+    const cell = document.createElement("th");
+    cell.scope = "col"; cell.textContent = label;
+    header.appendChild(cell);
+  });
+  for (const stage of example.stages) {
+    const row = body.insertRow();
+    [stage.guard, ...[...stage.after, stage.settled].map(x => "(" + x.join(", ") + ")"), stage.end].forEach(value => {
+      row.insertCell().textContent = String(value);
+    });
+  }
+  const wrapper = document.createElement("div");
+  wrapper.className = "wide"; wrapper.appendChild(table);
+  document.getElementById("reset-results").replaceChildren(wrapper);
+}
+document.getElementById("reset-delay").addEventListener("change", showReset);
+showReset();
+</script>
+<script>/* The state holds each lag output and a constant command for one interval. */
+(() => {
+  'use strict';
+  const element = id => document.getElementById(id);
+  const zeros = n => Array.from({length: n}, () => Array(n).fill(0));
+  const identity = n => zeros(n).map((row, i) => { row[i] = 1; return row; });
+  const plus = ([a, b], [c, d]) => [a + c, b + d];
+  const times = ([a, b], [c, d]) => [a*c - b*d, a*d + b*c];
+  const divided = ([a, b], [c, d]) => [(a*c + b*d)/(c*c + d*d), (b*c - a*d)/(c*c + d*d)];
+  const magnitude = z => Math.hypot(...z);
+  const polynomial = (coefficients, x) => coefficients.reduceRight((sum, a) => plus([a, 0], times(x, sum)), [0, 0]);
+
+  function product(a, b) {
+    const n = a.length, out = zeros(n);
+    for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) {
+      if (a[i][k] !== 0) for (let j = 0; j < n; j++) out[i][j] += a[i][k]*b[k][j];
+    }
+    return out;
+  }
+  function normalizeRows(a) {
+    return a.map(row => { const sum = row.reduce((a, b) => a+b, 0); return row.map(value => value/sum); });
+  }
+  function heldStep(constants, duration) {
+    const n = constants.length, dim = n+1;
+    if (duration === 0) return identity(dim);
+    const rates = constants.map(t => 1/t), rate = Math.max(...rates);
+    // exp(duration*A) is a Poisson mixture of powers of the stochastic matrix I+A/rate.
+    const squarings = Math.max(0, Math.ceil(Math.log2(rate*duration)));
+    const mean = rate*duration / 2**squarings, jump = identity(dim);
+    for (let i = 0; i < n; i++) {
+      const p = rates[i]/rate;
+      jump[i][i] = 1-p;
+      jump[i][i === 0 ? n : i-1] = p;
+    }
+    let power = identity(dim), weight = Math.exp(-mean), sum = zeros(dim);
+    // mean <= 1. After term 20 the omitted Poisson mass is below 8e-21.
+    for (let k = 0; k <= 20; k++) {
+      for (let i = 0; i < dim; i++) for (let j = 0; j < dim; j++) sum[i][j] += weight*power[i][j];
+      if (k < 20) { power = product(power, jump); weight *= mean/(k+1); }
+    }
+    sum = normalizeRows(sum);
+    for (let i = 0; i < squarings; i++) sum = normalizeRows(product(sum, sum));
+    return sum;
+  }
+  window.PredictorSignals = window.PredictorSignals || {};
+  window.PredictorSignals.heldStep = heldStep;
+  function phaseResponse(frame, phase, z) {
+    const n = frame.length-1, state = [];
+    // Solve (zI−E)X=b triangularly for a held input u_j=z^j.
+    for (let i = 0; i < n; i++) {
+      let real = frame[i][n], imag = 0;
+      for (let j = 0; j < i; j++) { real += frame[i][j]*state[j][0]; imag += frame[i][j]*state[j][1]; }
+      state.push(divided([real, imag], [z[0]-frame[i][i], z[1]]));
+    }
+    let real = phase[n-1][n], imag = 0;
+    for (let i = 0; i < n; i++) { real += phase[n-1][i]*state[i][0]; imag += phase[n-1][i]*state[i][1]; }
+    return [real, imag];
+  }
+  function controllerMagnitude(setting, x) {
+    if (setting === 'optimal') {
+      return magnitude(divided(polynomial([6,-1,-1], x), polynomial([26,-21,2,1], x)));
+    }
+    const r = Math.exp(-10/3), c = 1-13*r/3, b = r*(r+7/3);
+    const numerator = times(polynomial([3,1], x), polynomial([1,-2*r,r*r], x));
+    const denominator = times(polynomial([10,-5,2,1], x), polynomial([c,b], x));
+    return magnitude(divided(numerator, denominator));
+  }
+  function draw(canvas, plant, returned) {
+    const width = Math.max(250, canvas.clientWidth), height = 220, ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
+    const ctx = canvas.getContext('2d'); ctx.scale(ratio, ratio); ctx.clearRect(0,0,width,height);
+    const top = 14, bottom = height-40, left = 43, right = width-18;
+    const ymax = Math.max(1.05, 1.08*Math.max(...returned));
+    const y = value => bottom - (bottom-top)*value/ymax;
+    ctx.font = '12px system-ui'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    const ticks = ymax < 1.55 ? [0,0.5,1] : [0,1,Math.ceil(ymax*.5)].filter((v,i,a) => a.indexOf(v)===i);
+    ticks.sort((a,b) => a-b).forEach(value => {
+      ctx.fillStyle = '#283f39'; ctx.fillText(String(value),left-7,y(value));
+      ctx.beginPath(); ctx.strokeStyle = '#c9d1c6'; ctx.moveTo(left,y(value)); ctx.lineTo(right,y(value)); ctx.stroke();
+    });
+    ctx.textAlign = 'center'; ctx.fillStyle = '#283f39';
+    [0,.5,1].forEach(value => ctx.fillText(String(value), left+(right-left)*value, bottom+10));
+    ctx.fillText('Frequency as a fraction of Nyquist', (left+right)/2,bottom+29);
+    function line(samples, color, dashed) {
+      ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2.3; ctx.setLineDash(dashed ? [7,4] : []);
+      samples.forEach((value,i) => { const x = left+(right-left)*i/(samples.length-1); if (i===0) ctx.moveTo(x,y(value)); else ctx.lineTo(x,y(value)); });
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    line(plant, '#306099',true); line(returned, '#197247',false);
+  }
+  const form = element('cascade-form'), setting = element('cascade-setting'), period = element('cascade-period');
+  let rememberedPeriod = period.value, previousSetting = setting.value, latest = null;
+  function render() {
+    if (setting.value !== previousSetting) {
+      if (previousSetting === 'optimal') rememberedPeriod = period.value;
+      period.value = setting.value === 'optimal' ? rememberedPeriod : '5'; previousSetting = setting.value;
+    }
+    period.disabled = setting.value !== 'optimal';
+    const H = period.valueAsNumber, K = element('cascade-k').valueAsNumber, theta = element('cascade-phase').valueAsNumber;
+    const raw = element('cascade-times').value.trim(), constants = raw ? raw.split(/[\s,;]+/).map(Number) : [];
+    let message = '';
+    if (!(H >= .01 && H <= 100)) message = 'Choose a period between 0.01 and 100 seconds.';
+    else if (!(K >= .01 && K <= 10)) message = 'Choose a positive DC gain between 0.01 and 10.';
+    else if (!(theta >= 0 && theta < 1)) message = 'Choose a sampling phase from 0 up to, but excluding, 1.';
+    else if (constants.length < 1 || constants.length > 12 || constants.some(t => !Number.isFinite(t) || t < 0.0001*H || t > 10000*H))
+      message = 'Enter 1 to 12 positive time constants in seconds. For this calculation each must lie between 0.0001H and 10000H.';
+    element('cascade-error').textContent = message;
+    element('cascade-display').hidden = !!message;
+    if (message) { latest = null; return; }
+    const frame = heldStep(constants,H), phase = heldStep(constants,H*theta);
+    const plant = [], returned = [], samples = 1024;
+    for (let j = 0; j <= samples; j++) {
+      const omega = Math.PI*j/samples, z = [Math.cos(omega), Math.sin(omega)];
+      const p = magnitude(phaseResponse(frame,phase,z)), u = controllerMagnitude(setting.value,[z[0],-z[1]]);
+      plant.push(p); returned.push(p*u*(setting.value === 'original' ? K : 1));
+    }
+    const peak = Math.max(...returned), index = returned.indexOf(peak);
+    element('cascade-peak').textContent = peak.toFixed(6);
+    element('cascade-location').textContent = (index/samples).toFixed(4) + ' × Nyquist';
+    element('cascade-dc').textContent = returned[0].toFixed(6);
+    element('cascade-order').textContent = String(constants.length);
+    if (setting.value === 'optimal') {
+      element('cascade-bound').textContent = 'The theorem gives a peak of exactly 1/2 for every phase and every positive cascade of known DC gain. It is attained at zero frequency.';
+    } else if (setting.value === 'historical' || K === 1) {
+      element('cascade-bound').textContent = 'The original calibrated setting gives a peak below 0.7 for every positive cascade at every phase. Closed-loop stability holds for every finite constant delay.';
+    } else if (K <= 1.45471332) {
+      element('cascade-bound').textContent = 'This gain is inside the universal stability range for the unchanged unit-gain model. Exact unit tracking requires K = 1 in this setting.';
+    } else if (K < 1.45471334) {
+      element('cascade-bound').textContent = 'This gain lies in the reported enclosure of the sharp gain threshold. The exact universal range is 0 < K ≤ K*, with K* = 1/‖U₀‖∞. A frequency grid alone cannot resolve the endpoint.';
+    } else {
+      element('cascade-bound').textContent = 'This gain exceeds the sharp universal threshold. Some positive cascades fail for sufficiently long delays. The selected plant and sampled peak illustrate this choice.';
+    }
+    latest = [plant, returned]; draw(element('cascade-plot'),plant,returned);
+  }
+  element('cascade-fast').addEventListener('click', () => {
+    setting.value = 'original'; element('cascade-times').value = '0.05';
+    element('cascade-k').value = '1.46'; element('cascade-phase').value = '0'; render();
+  });
+  form.addEventListener('input',render); form.addEventListener('submit',e=>e.preventDefault());
+  const canvas = element('cascade-plot'); let lastWidth = 0;
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => {
+    if (latest && canvas.clientWidth !== lastWidth) { lastWidth=canvas.clientWidth; draw(canvas,...latest); }
+  }).observe(canvas);
+  function showSigned() {
+    const lambda = element('signed-lambda').valueAsNumber;
+    if (!Number.isFinite(lambda)) return;
+    const L = 1+2*lambda, M = 5+16*lambda, t = 16*Math.sqrt(L*M);
+    const first = heldStep([1],1), second = heldStep([1,1],1), firstPhase = identity(2), secondPhase = identity(3);
+    let fixedPeak = 0, tunedPeak = 0;
+    for (let j = 0; j <= 1024; j++) {
+      const omega = Math.PI*j/1024, z = [Math.cos(omega), Math.sin(omega)], x = [z[0],-z[1]];
+      const p1 = phaseResponse(first, firstPhase, z), p2 = phaseResponse(second, secondPhase, z);
+      // P_lambda = (1+lambda)/(1+s) - lambda/(1+s)^2.
+      const physical = magnitude(plus(times([1+lambda,0], p1),times([-lambda,0],p2)));
+      const numerator = polynomial([6,-1,-1],x), denominator = polynomial([26+t,-21-t,2,1],x);
+      fixedPeak = Math.max(fixedPeak, physical*controllerMagnitude('optimal',x));
+      tunedPeak = Math.max(tunedPeak, physical*magnitude(divided(numerator,denominator)));
+    }
+    element('signed-value').textContent = lambda.toString();
+    element('signed-tuned').textContent = tunedPeak.toFixed(6);
+    element('signed-fixed').textContent = fixedPeak.toFixed(6);
+    element('signed-gain').textContent = (4/(20+t)).toPrecision(5);
+  }
+  element('signed-lambda').addEventListener('input',showSigned);
+  showSigned();
+  render();
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const charts = new WeakMap();
+  const colors = {y:'#15655d', u:'#9c4124', reference:'#645c76', sample:'#255487',
+    grid:'#d8e0d9', ink:'#20392f', event:'#777160', cursor:'#314135'};
+  let nextId = 0;
+
+  function element(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function format(value, digits = 5) {
+    if (!Number.isFinite(value)) return '—';
+    if (value === 0) return '0';
+    if (Math.abs(value) >= 1e5 || Math.abs(value) < 1e-3)
+      return value.toExponential(digits - 1).replace(/(\.\d*?[1-9])0+e|\.0+e/, '$1e').replace('e+', 'e');
+    return String(Number(value.toPrecision(digits)));
+  }
+  function samples(points) {
+    if (!Array.isArray(points)) return [];
+    const result = [];
+    for (const point of points) {
+      if (!Array.isArray(point) || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) break;
+      if (result.length && point[0] < result[result.length - 1][0]) break;
+      result.push(point);
+    }
+    return result;
+  }
+  // Returns the first index strictly after time, also for repeated timestamps.
+  function after(points, time) {
+    let a = 0, b = points.length;
+    while (a < b) {
+      const m = (a + b) >>> 1;
+      if (points[m][0] <= time) a = m + 1;
+      else b = m;
+    }
+    return a;
+  }
+  function at(points, time, hold) {
+    const i = after(points, time) - 1;
+    if (i < 0) return null;
+    const [t, v] = points[i];
+    if (hold || t === time || i + 1 === points.length) return [v, true];
+    const [t1, v1] = points[i + 1];
+    const weight = (time - t) / (t1 - t);
+    return [(1 - weight) * v + weight * v1, false];
+  }
+  function valueRange(groups, start, end) {
+    let lo = 0, hi = 0;
+    for (const group of groups) {
+      for (const [t, value] of group) {
+        if (t >= start && t <= end) {
+          lo = Math.min(lo, value); hi = Math.max(hi, value);
+        }
+      }
+      const initial = at(group, start, true);
+      if (initial) { lo = Math.min(lo, initial[0]); hi = Math.max(hi, initial[0]); }
+    }
+    const scale = Math.max(Math.abs(lo), Math.abs(hi)) || 1;
+    lo /= scale; hi /= scale;
+    if (lo === hi) { lo = -1; hi = 1; }
+    const padding = .07 * (hi - lo);
+    return {lo:lo - padding, hi:hi + padding, scale};
+  }
+  function yTicks(axis) {
+    const raw = (axis.hi - axis.lo) * axis.scale / 3.5;
+    const base = 10 ** Math.floor(Math.log10(raw));
+    if (!(base > 0) || !Number.isFinite(base)) return [0];
+    const factor = raw / base;
+    const step = (factor >= 5 ? 5 : factor >= 2.5 ? 2.5 : factor >= 2 ? 2 : 1) * base;
+    if (!Number.isFinite(step)) return [0];
+    const low = Math.ceil(axis.lo * (axis.scale / step));
+    const high = Math.floor(axis.hi * (axis.scale / step));
+    const ticks = [];
+    for (let k = low; k <= high; k++) ticks.push(k * step);
+    return ticks;
+  }
+  function render(mount, model) {
+    if (typeof mount === 'string') mount = document.querySelector(mount);
+    if (!mount) return;
+    const old = charts.get(mount);
+    const previousPosition = old?.position ?? 0;
+    if (old) { old.observer?.disconnect(); if (old.frame) cancelAnimationFrame(old.frame); }
+    const state = {position:previousPosition, frame:0};
+    charts.set(mount, state);
+    const box = element('div', undefined, 'signal-plots');
+    const heading = element('h3', model.title || 'Output and applied control');
+    box.append(heading); mount.replaceChildren(box);
+    if (model.note) box.append(element('p', model.note));
+    if (model.error) { box.append(element('p', model.error, 'signal-status')); return; }
+    const y = samples(model.output), u = samples(model.input);
+    const reference = samples(model.reference), ms = samples(model.measurements);
+    if (!y.length || !u.length) {
+      box.append(element('p', model.status || 'Choose a valid model to display the signals.', 'signal-status'));
+      return;
+    }
+    if (model.status) box.append(element('p', model.status, 'signal-status'));
+    if (model.truncated || y.length < model.output.length || u.length < model.input.length)
+      box.append(element('p', typeof model.truncated === 'string' ? model.truncated :
+        'The plot ends at the last available finite simulation sample.', 'signal-status'));
+
+    const t0 = y[0][0], t1 = y[y.length - 1][0];
+    const events = (model.events || []).filter(e => Number.isFinite(e.t) && e.t >= t0 && e.t <= t1);
+    const times = new Set([t0,t1]);
+    for (const list of [y,u,ms,reference]) for (const [t] of list) if (t >= t0 && t <= t1) times.add(t);
+    for (const e of events) times.add(e.t);
+    const timeGrid = Array.from(times).sort((a,b) => a - b);
+    const measurementLabel = model.measurementLabel || 'Received output samples';
+    const axisLabel = model.timeLabel || 'Time';
+    const legend = element('div', undefined, 'signal-legend');
+    function legendEntry(text, cls) {
+      const item = element('span'); item.append(element('i', undefined, cls), document.createTextNode(text)); legend.append(item);
+    }
+    legendEntry('Plant output y (before delay)','sig-y'); legendEntry('Applied control u','sig-u');
+    if (reference.length) legendEntry('Reference r','sig-r');
+    if (ms.length) legendEntry(measurementLabel,'sig-m');
+    box.append(legend);
+    const canvas = element('canvas', undefined, 'signal-canvas');
+    canvas.setAttribute('role','img');
+    canvas.setAttribute('aria-label','Plant output before the delay and applied control on separate axes with a common time scale. Use the time slider to inspect numerical values.');
+    const sliderWrap = element('div', undefined, 'signal-time');
+    const slider = element('input');
+    slider.type = 'range'; slider.min = '0'; slider.max = String(timeGrid.length - 1); slider.step = '1';
+    slider.value = String(Math.round(previousPosition * (timeGrid.length - 1))); slider.id = 'signal-time-' + (++nextId);
+    const label = element('label','Inspect time'); label.htmlFor = slider.id;
+    sliderWrap.append(label, slider);
+    const readout = element('div', undefined, 'signal-readout');
+    readout.id = slider.id + '-values';
+    box.append(canvas, sliderWrap, readout);
+    if (events.length) {
+      const details = element('details', undefined, 'signal-events');
+      details.append(element('summary', model.eventSummary || 'Event times'));
+      const list = element('ol');
+      for (const event of events) list.append(element('li','t = ' + format(event.t) + ' · ' + event.label));
+      details.append(list); box.append(details);
+    }
+    const yAxis = valueRange([y, reference, ms], t0, t1), uAxis = valueRange([u], t0, t1);
+    const yticks = yTicks(yAxis), uticks = yTicks(uAxis);
+    const ctx = canvas.getContext('2d');
+    let bounds;
+    function selected() { return timeGrid[Number(slider.value)]; }
+    function refreshReadout() {
+      const time = selected(), pieces = ['t = ' + format(time, 6)];
+      for (const [list, held, name] of [[y,false,'y'],[u,true,'u'],[reference,true,'r']]) {
+        if (!list.length) continue;
+        const value = at(list,time,held);
+        pieces.push(name + (value && !value[1] ? ' ≈ ' : ' = ') + (value ? format(value[0],6) : '—'));
+      }
+      const last = after(ms,time) - 1;
+      if (last >= 0 && ms[last][0] === time) pieces.push(measurementLabel + ' = ' + format(ms[last][1],6));
+      for (const e of events) if (e.t === time) pieces.push(e.label);
+      readout.replaceChildren(...pieces.map(p => element('span',p)));
+      slider.setAttribute('aria-valuetext',pieces.join(', '));
+    }
+    function draw() {
+      state.frame = 0;
+      if (!ctx || !canvas.isConnected) return;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(canvas.width / w,0,0,canvas.height / h,0,0);
+      ctx.clearRect(0,0,w,h);
+      ctx.font = '12px system-ui, sans-serif';
+      const left = Math.max(39,...yticks.concat(uticks).map(v => ctx.measureText(format(v,3)).width + 9));
+      const right = w - Math.max(13,Math.ceil(ctx.measureText(format(t1,3)).width / 2) + 2);
+      if (left >= right) return;
+      const x = t => left + ((t - t0) / (t1 - t0 || 1)) * (right - left);
+      bounds = {left,right};
+      const upper = 22, lower = Math.round(h / 2) + 17, bottom = h - 36, mid = lower - 35;
+      const yMap = (axis,top,base) => v => base - ((v / axis.scale - axis.lo) / (axis.hi - axis.lo)) * (base - top);
+      const yp = yMap(yAxis, upper, mid), up = yMap(uAxis, lower, bottom);
+      const count = t0 === t1 ? 0 : (w < 430 ? 3 : 6);
+      function stroke(x0,y0,x1,y1,color,dash=[]) {
+        ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.setLineDash(dash); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke(); ctx.setLineDash([]);
+      }
+      for (const [ticks, map, top, base, title] of [[yticks, yp, upper, mid, 'Plant output  y  (before delay)'],[uticks, up, lower, bottom, 'Applied control  u']]) {
+        ctx.fillStyle = colors.ink; ctx.textAlign = 'left'; ctx.fillText(title, left, top - 7);
+        for (const value of ticks) {
+          const pixel = map(value);
+          stroke(left,pixel,right,pixel, value === 0 ? '#a4b4a9' : colors.grid);
+          ctx.fillStyle=colors.ink; ctx.textAlign='right'; ctx.fillText(format(value,3),left - 6,pixel + 4);
+        }
+        for (let j = 0; j <= count; j++) {
+          const time = t0 + (t1 - t0) * (j / (count || 1));
+          const pixel = x(time);
+          stroke(pixel,top,pixel,base,colors.grid,[2,3]);
+          if (map === up) {
+            ctx.fillStyle=colors.ink; ctx.textAlign='center'; ctx.fillText(format(time,3),pixel,base + 15);
+          }
+        }
+      }
+      ctx.fillStyle=colors.ink; ctx.textAlign='center'; ctx.fillText(axisLabel,(left + right) / 2, h - 3);
+      function line(points, held, map, style, dashed=false) {
+        if (!points.length) return;
+        ctx.strokeStyle=style; ctx.lineWidth=dashed ? 1.6 : 2; ctx.setLineDash(dashed ? [6,4] : []); ctx.beginPath();
+        let started=false, previous=0;
+        const initial=at(points,t0,held);
+        if(initial) {previous=initial[0];ctx.moveTo(left,map(previous));started=true;}
+        for (const [t,v] of points) {
+          if(t < t0) continue;
+          if(t > t1) break;
+          const px=x(t), py=map(v);
+          if(!started) {ctx.moveTo(px,py);started=true;}
+          else {if(held) ctx.lineTo(px,map(previous));ctx.lineTo(px,py);}
+          previous=v;
+        }
+        if(held && started) ctx.lineTo(right,map(previous));
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.save(); ctx.beginPath(); ctx.rect(left, upper, right-left, bottom-upper); ctx.clip();
+      for (const event of events) {
+        const px=x(event.t); stroke(px,upper,px,mid,colors.event,[3,4]); stroke(px,lower,px,bottom,colors.event,[3,4]);
+      }
+      line(reference,true,yp,colors.reference,true); line(y,false,yp,colors.y); line(u,true,up,colors.u);
+      // One marker per visible pixel column retains readability at a fast sample rate.
+      let lastMeasurement=-Infinity; ctx.strokeStyle=colors.sample; ctx.fillStyle='#fffefa'; ctx.lineWidth=1.2;
+      for(const [t,v] of ms) {
+        if(t < t0 || t > t1) continue;
+        const px=x(t); if(px - lastMeasurement < 2) continue;
+        ctx.beginPath();ctx.arc(px,yp(v),2.3,0,2*Math.PI);ctx.fill();ctx.stroke();lastMeasurement=px;
+      }
+      ctx.restore();
+      const time=selected(), px=x(time);
+      for(const [series,held,map,top,base] of [[y,false,yp,upper,mid],[u,true,up,lower,bottom]]) {
+        stroke(px,top,px,base,colors.cursor,[3,3]);
+        const val=at(series,time,held);
+        if(val){ctx.fillStyle=colors.cursor;ctx.beginPath();ctx.arc(px,map(val[0]),3.2,0,2*Math.PI);ctx.fill();}
+      }
+    }
+    function scheduleDraw() { if (!state.frame) state.frame=requestAnimationFrame(draw); }
+    function changeTime() {
+      state.position = Number(slider.value) / (timeGrid.length - 1 || 1);
+      refreshReadout(); scheduleDraw();
+    }
+    slider.addEventListener('input',changeTime);
+    function inspectAt(event) {
+      if (!bounds) return;
+      const rect = canvas.getBoundingClientRect();
+      const fraction = Math.min(1,Math.max(0,(event.clientX - rect.left - bounds.left) / (bounds.right - bounds.left)));
+      const t = t0 + (t1 - t0) * fraction;
+      let a = 0, b = timeGrid.length - 1;
+      while (a < b) { const m = (a + b) >>> 1; if (timeGrid[m] < t) a = m + 1; else b = m; }
+      if (a > 0 && t - timeGrid[a-1] < timeGrid[a] - t) a--;
+      slider.value = String(a); changeTime();
+    }
+    canvas.addEventListener('pointerdown',inspectAt);
+    canvas.addEventListener('pointermove',ev => {if(ev.buttons === 1) inspectAt(ev);});
+    if (typeof ResizeObserver !== 'undefined') {
+      state.observer = new ResizeObserver(scheduleDraw);
+      state.observer.observe(canvas);
+    }
+    refreshReadout(); draw();
+  }
+  window.SignalPlots = {render};
+})();
+
+</script>
+<script>
+// Time-domain realizations for the two plant families in Section 3.
+(() => {
+  'use strict';
+  const signals = window.PredictorSignals;
+  const number = id => document.getElementById(id).valueAsNumber;
+  const field = id => document.getElementById(id).value;
+  const observationLimit = 1e12;
+
+  // Section 3, first-order nominal model: f and oldF are the fast predictor
+  // outputs at consecutive frame starts; s and w are the prior slow values.
+  function firstOrderCommand(nominalGain, tuning) {
+    let f = 0, oldF = 0, oldS = 0, oldW = 0;
+    return v => {
+      const s = (3 * (v + f - oldF) + oldW + (19 + tuning) * oldS) / (26 + tuning);
+      const scaledCommand = 2 * s - oldS;
+      oldW = v + f - oldF - s;
+      oldS = s;
+      oldF = f;
+      f = (f + scaledCommand) / 2;
+      return scaledCommand / nominalGain;
+    };
+  }
+
+  // With zero initial conditions the lifted 2007 predictor is U_0 = L / M_s.
+  // This realizes both factors at H = 5 s; x in their polynomials is one frame of delay.
+  function historicalCommand(nominalGain) {
+    const pole = Math.exp(-10 / 3);
+    const c = 1 - 13 * pole / 3, b = pole * (pole + 7 / 3);
+    let oldV = 0, s1 = 0, s2 = 0, s3 = 0, oldScaledU = 0;
+    return v => {
+      const slow = (3 * v + oldV + 5 * s1 - 2 * s2 - s3) / 10;
+      const scaledU = (slow - 2 * pole * s1 + pole * pole * s2 - b * oldScaledU) / c;
+      oldV = v;
+      s3 = s2; s2 = s1; s1 = slow;
+      oldScaledU = scaledU;
+      return scaledU / nominalGain;
+    };
+  }
+
+  function propagate(matrix, state, u) {
+    const n = state.length, next = Array(n);
+    for (let i = 0; i < n; i++) {
+      const row = matrix[i];
+      let value = row[n] * u;
+      for (let j = 0; j <= i; j++) value += row[j] * state[j];
+      next[i] = value;
+    }
+    return next;
+  }
+
+  function trace({frames, periods, H, theta, lags, observe, command, title, description}) {
+    if (!Number.isSafeInteger(frames) || frames < 1 || !Number.isSafeInteger(periods) || periods < 0 ||
+        (periods === 0 && theta !== 0)) {
+      return {error: 'Choose a positive number of frames and a causal delay for this measurement phase.'};
+    }
+    // A constant hold has an exact ZOH transition at every intermediate offset.
+    // The sample at theta is calculated independently of the displayed time grid.
+    const ticks = Math.max(1, Math.min(20, Math.floor(4000 / frames)));
+    const step = signals.heldStep(lags, H / ticks);
+    const phase = theta === 0 ? null : signals.heldStep(lags, H * theta);
+    let state = Array(lags.length).fill(0);
+    const output = [[0, 0]], input = [], measurements = [], delayed = [];
+    let truncated = false;
+    for (let frame = 0; frame < frames; frame++) {
+      const time = frame * H;
+      const seen = periods === 0 ? observe(state) : (frame < periods ? 0 : delayed[frame - periods]);
+      const u = command(1 + seen);
+      measurements.push([time, seen]);
+      if (!Number.isFinite(u) || Math.abs(u) > observationLimit) {
+        truncated = true;
+        break;
+      }
+      input.push([time, u]);
+      delayed.push(observe(phase ? propagate(phase, state, u) : state));
+      for (let tick = 1; tick <= ticks; tick++) {
+        state = propagate(step, state, u);
+        const y = observe(state);
+        if (!Number.isFinite(y)) { truncated = true; break; }
+        output.push([(frame + tick / ticks) * H, y]);
+        if (Math.abs(y) > observationLimit) { truncated = true; break; }
+      }
+      if (truncated) break;
+    }
+    const end = output[output.length - 1][0];
+    if (input.length && input[input.length - 1][0] < end) input.push([end, input[input.length - 1][1]]);
+    const delay = (periods - theta) * H;
+    const fmt = n => Number(n.toPrecision(6));
+    let note = 'Unit reference step from rest, with zero output history. ' +
+      'At each update the controller reads y(t − τ) and holds its new command for H = ' + fmt(H) +
+      ' s. Here τ = ' + fmt(delay) + ' s.';
+    if (description) note += ' ' + description;
+    if (truncated) note += ' The displayed run stops at the numerical plotting limit (10¹² in magnitude).';
+    return {output, input, measurements, reference: [[0, 1], [end, 1]],
+      title, note, timeLabel: 'Time (s)', truncated};
+  }
+
+  signals.cascade = ({frames, periods}) => {
+    const setting = field('cascade-setting'), H = number('cascade-period');
+    const K = number('cascade-k'), theta = number('cascade-phase');
+    const raw = field('cascade-times').trim(), lags = raw ? raw.split(/[\s,;]+/).map(Number) : [];
+    if (!(H >= 0.01 && H <= 100 && K >= 0.01 && K <= 10 && theta >= 0 && theta < 1) ||
+        lags.length === 0 || lags.length > 12 || lags.some(t => !(t >= 0.0001 * H && t <= 10000 * H))) {
+      return {error: 'Check the period, gain, measurement phase and time constants above.'};
+    }
+    const historical = setting !== 'optimal';
+    const nominalGain = setting === 'original' ? 1 : K;
+    let description = historical ? 'The 2007 controller uses its H = 5 s frame realization (50 fast ticks of 0.1 s).' : '';
+    if (setting === 'original' && K !== 1) {
+      description += K === 2 ? ' At K = 2 a unit reference admits no finite equilibrium.' :
+        ' With the unit-gain nominal model a stable loop tends to y = K/(2 − K) = ' +
+          Number((K / (2 - K)).toPrecision(6)) + ' for this step.';
+    }
+    return trace({frames, periods, H, theta, lags, observe: x => K * x[x.length - 1],
+      command: historical ? historicalCommand(nominalGain) : firstOrderCommand(nominalGain, 0),
+      title: 'Closed-loop step response of the selected cascade',
+      description});
+  };
+
+  signals.signed = ({frames, periods, setting}) => {
+    const lambda = number('signed-lambda');
+    if (!Number.isFinite(lambda) || lambda < 0 || lambda > 100) return {error: 'Choose a signed-response weight from 0 to 100.'};
+    if (setting !== 'fixed' && setting !== 'tuned') return {error: 'Choose the fixed or moment-tuned gain.'};
+    const tuning = setting === 'fixed' ? 0 : 16 * Math.sqrt((1 + 2 * lambda) * (5 + 16 * lambda));
+    return trace({frames, periods, H: 1, theta: 0, lags: [1, 1],
+      observe: x => x[0] + lambda * (x[0] - x[1]), command: firstOrderCommand(1, tuning),
+      title: 'Closed-loop step response of the signed plant',
+      description: setting === 'fixed' ? 'The predictor uses the fixed gain a = 1/5.' :
+        'The predictor uses the moment-based gain shown above.'});
+  };
+})();
+
+</script>
+<script>
+(() => {
+  const api = window.PredictorSignals ||= {};
+  // The checked examples use position and its derivatives as the physical state.
+  // C_M is the backward-Euler output row at H=1. The injection columns below
+  // are for h=1; component i scales as h^(-i) when m fast ticks form a frame.
+  const parameters = {
+    1: {model: [1], injection: [1/2]},
+    2: {model: [1, 3/2], injection: [7/6, 1/3]},
+    4: {model: [1, 5/2, 35/12, 25/12], injection: [13/5, 2033/1000, 449/500, 21/125]}
+  };
+  const displayIntervals = 6;
+  function selected(dataId, selectId) {
+    return JSON.parse(document.getElementById(dataId).textContent)[Number(document.getElementById(selectId).value)];
+  }
+  function heldState(state, command, dt) {
+    // Exact state after dt at constant input for the normalized plant 1/s^n.
+    return state.map((value, i) => {
+      let weight = 1;
+      for (let j=i+1; j<=state.length; j++) {
+        weight *= dt/(j-i);
+        value += weight*(j===state.length ? command : state[j]);
+      }
+      return value;
+    });
+  }
+  function simulateChain({order, ratio, delay, gain, frames, mismatched, inject}) {
+    const {model, injection} = parameters[order];
+    const column = injection.map((v, i) => v * ratio**i);
+    const r = mismatched ? 0 : 1;
+    const history = [];
+    let x = Array(order).fill(0);
+    let estimate = Array(order).fill(0);
+    if (mismatched) estimate[order-1] = 1;
+    let integral = 0;
+    const output = [[0,x[0]]], input = [], measurements = [];
+    const h = 1/ratio;
+    for (let frame=0; frame<frames; frame++) {
+      const delayedTick = frame*ratio-delay;
+      const measured = delay===0 ? x[0] : delayedTick<0 ? 0 : history[delayedTick];
+      const prediction = model.reduce((sum,c,i) => sum+c*estimate[i], 0);
+      // The instantaneous model output also contains u. Eliminate this term
+      // before advancing the plant, delay memory, observer or controller.
+      const u = gain*(integral+r+measured-2*prediction)/(1+2*gain);
+      integral += r+measured-2*(prediction+u);
+      input.push([frame,u]);
+      measurements.push([frame,measured]);
+      for (let k=0; k<ratio; k++) {
+        const tick = frame*ratio+k;
+        history.push(x[0]);
+        const innovation = x[0]-estimate[0];
+        const nextModel = heldState(estimate,u,h);
+        estimate = inject ? nextModel.map((v,i) => v+column[i]*innovation) : nextModel;
+        for (let j=1; j<displayIntervals; j++) {
+          const dt=h*j/displayIntervals;
+          output.push([(tick+j/displayIntervals)/ratio,heldState(x,u,dt)[0]]);
+        }
+        x = heldState(x,u,h);
+        output.push([(tick+1)/ratio,x[0]]);
+      }
+    }
+    input.push([frames,input[input.length-1][1]]);
+    return {output,input,measurements,reference:[[0,r],[frames,r]],timeLabel:'Time t/H'};
+  }
+  function staticLoop(frames,delay,unstable) {
+    const k=unstable ? 1.5 : 0.5;
+    let x=1;
+    const history=[], output=[[0,x]], input=[], measurements=[];
+    let truncated=false;
+    for (let i=0; i<frames; i++) {
+      const y=delay===0 ? x : i<delay ? 0 : history[i-delay];
+      const u=-k*y;
+      // The exact held-input transition is x+tau*u for 1/s and
+      // exp(tau)*x + (exp(tau)-1)*u for 1/(s-1). The latter uses H=ln 2.
+      const next=unstable ? 2*x+u : x+u;
+      if (!Number.isFinite(next) || !Number.isFinite(u)) {truncated=true;break;}
+      history.push(x);
+      input.push([i,u]);
+      measurements.push([i,y]);
+      for (let j=1; j<displayIntervals; j++) {
+        const tau = j/displayIntervals;
+        const w = unstable ? Math.expm1(Math.LN2*tau) : tau;
+        output.push([i+tau,unstable ? x+w*(x+u) : x+w*u]);
+      }
+      x=next;
+      output.push([i+1,x]);
+    }
+    const last=output[output.length-1][0];
+    if (input.length) input.push([last,input[input.length-1][1]]);
+    return {output,input,measurements,reference:[[0,0],[last,0]],timeLabel:'Time t/H',truncated,
+      title:unstable?'Regulation of the unstable first-order plant':'Regulation of one integrator',
+      note:'Initial physical output is 1, all prehistory samples are zero, and the setpoint is zero. At each sample u = −'+(unstable?'3/2':'1/2')+' times the received output, held for one period. '+(unstable?'The plant is 1/(s − 1) and H = ln 2.':'The plant is 1/s and H = 1.')};
+  }
+  api.chain = ({frames,setting}) => {
+    const c=selected('data','case');
+    if (!c || !parameters[Number(c.n)] || !Number.isInteger(frames) || frames<1 || !['free','injected'].includes(setting))
+      return {error:'Select a checked configuration and a positive whole number of frames.'};
+    const n=Number(c.n), m=Number(c.m), d=Number(c.d), q=Number(c.q);
+    const inject=setting==='injected';
+    return {...simulateChain({order:n,ratio:m,delay:d,gain:q,frames,mismatched:true,inject}),
+      title:inject?'Response to model error with local injection':'Response to model error without local injection',
+      note:'K = H = 1, q = '+q+', h = H/'+m+' and the output delay is '+d+' fast ticks. The plant, integral controller and delay history start at zero. Only the model’s '+(n===1?'position':n===2?'velocity':'third derivative of position')+' starts at 1. The reference stays at zero. '+(inject?'The model receives the undelayed local innovation every fast tick.':'The model evolves without a measurement correction.')};
+  };
+  api.gain = ({frames}) => {
+    const c=selected('gain-data','gain-case');
+    const d=document.getElementById('gain-delay').valueAsNumber;
+    if (!Number.isInteger(d) || d<0 || d>96) return {error:'Enter a whole delay between 0 and 96 fast ticks.'};
+    if (!c || !Number.isInteger(frames) || frames<1) return {error:'Select a case and a positive whole number of frames.'};
+    if (c.system==='delayed' || c.system==='unstable') return staticLoop(frames,d,c.system==='unstable');
+    const [num,den]=c.gain.split('/').map(Number);
+    return {...simulateChain({order:c.order,ratio:c.ratio,delay:d,gain:num/den,frames,mismatched:false,inject:true}),
+      title:'Unit-step tracking with the selected gain and delay',
+      note:'K = H = 1, q = '+c.gain+', h = H/'+c.ratio+' and the output delay is '+d+' fast ticks. A unit reference step is applied at t = 0. The plant, model, integral controller and delay history all start at zero. The synchronized model receives the local output every fast tick. The controller reads the delayed sample once per frame.'};
+  };
+})();
+
+</script>
+<script>
+/* H = K = 1. Between command changes y'' = u, exactly. */
+function resetTrajectory(delay) {
+  let y = 3, v = -2;
+  const holds = [], readings = [], stages = [];
+
+  function advance(u) {
+    holds.push({y, v, u});
+    y += v + u / 2;
+    v += u;
+  }
+
+  function observe() {
+    const t = holds.length;
+    const emission = t - delay;
+    let value;
+    if (emission < 0) {
+      value = 7 - 2 * emission;
+    } else if (emission === t) {
+      value = y;
+    } else {
+      const k = Math.floor(emission);
+      const h = holds[k], s = emission - k;
+      value = h.y + h.v * s + h.u * s * s / 2;
+    }
+    readings.push([t, value]);
+    return value;
+  }
+
+  // The number of stages displayed depends on the selected delay. The
+  // controller's guard sequence and its commands depend only on the clock
+  // and the received samples, as in the schedule of Theorem 5.5.
+  for (let guard = 0; guard <= Math.ceil(delay) + 1; guard++) {
+    const sweeps = [];
+    for (let sweep = 0; sweep < 2; sweep++) {
+      for (let k = 0; k < guard; k++) advance(0);
+      const first = observe();
+      advance(0);
+      const second = observe();
+      advance(0);
+
+      const predictedVelocity = second - first;
+      const predictedPosition = second + predictedVelocity;
+      advance(-predictedPosition - 1.5 * predictedVelocity);
+      advance(predictedPosition + 0.5 * predictedVelocity);
+      sweeps.push({t: holds.length, y, v});
+    }
+    for (let k = 0; k < guard; k++) advance(0);
+    stages.push({guard, sweeps, end: holds.length, y, v});
+  }
+  return {holds, readings, stages, y, v};
+}
+
+window.PredictorSignals = window.PredictorSignals || {};
+window.PredictorSignals.reset = function () {
+  const cases = JSON.parse(document.getElementById('reset-data').textContent);
+  const selected = cases[Number(document.getElementById('reset-delay').value)];
+  if (!selected) return {error: 'Select a sensor delay to see the reset trajectory.'};
+  const [a, b = 1] = selected.delay.split('/').map(Number);
+  const delay = a / b;
+  const trace = resetTrajectory(delay);
+  const output = [], input = [];
+  for (let k = 0; k < trace.holds.length; k++) {
+    const {y, v, u} = trace.holds[k];
+    for (let i = 0; i < 8; i++) {
+      const s = i / 8;
+      output.push([k + s, y + v * s + u * s * s / 2]);
+    }
+    if (k === 0) {
+      input.push([0, u]);
+    } else if (u !== trace.holds[k - 1].u) {
+      input.push([k, trace.holds[k - 1].u], [k, u]);
+    }
+  }
+  const end = trace.holds.length;
+  output.push([end, trace.y]);
+  input.push([end, 0]);
+  const qualified = trace.stages[Math.ceil(delay)];
+  const [one, two] = qualified.sweeps;
+  const events = [{t: one.t, label: 'First qualified sweep ends'}];
+  if (two.t === qualified.end) {
+    events.push({t: two.t, label: 'Second qualified sweep ends; channel clear'});
+  } else {
+    events.push({t: two.t, label: 'Second qualified sweep ends'});
+    events.push({t: qualified.end, label: 'Final coast ends; channel clear'});
+  }
+  return {
+    output, input, measurements: trace.readings, events,
+    title: 'Double integrator under scheduled regulation',
+    note: 'H = K = 1 and the reference is zero. The initial position is 3 and the initial velocity is −2. '
+      + 'Before time zero the sensor history is 7 − 2t. Dots show delayed positions when the controller actually reads them. '
+      + 'For delay ' + selected.delay + ', the first guaranteed pair of corrections uses a guard of '
+      + qualified.guard + ' ticks. The next stage is shown to confirm that the plant stays at rest.',
+    timeLabel: 'Time in command periods (t/H)'
+  };
+};
+
+</script>
+<script>
+(() => {
+  const names = ['cascade','signed','chain','gain','reset'];
+  const sections = {cascade:'cascade',signed:'signed',chain:'experiment',gain:'gain-test',reset:'reset'};
+  const byId = id => document.getElementById(id);
+  const pending = new Set();
+
+  function render(name) {
+    const field = key => byId('sig-' + name + '-' + key);
+    const options = {};
+    let error = '';
+    if (field('frames')) options.frames = Number(field('frames').value);
+    if (field('periods')) {
+      options.periods = field('periods').valueAsNumber;
+      if (!Number.isInteger(options.periods) || options.periods < 0 || options.periods > 96)
+        error = 'Enter a whole delay index between 0 and 96.';
+    }
+    if (field('setting')) options.setting = field('setting').value;
+    const series = error ? {error} : window.PredictorSignals[name](options);
+    window.SignalPlots.render(field('plot'), series);
+  }
+  function queue(name) {
+    if (pending.has(name)) return;
+    pending.add(name);
+    window.requestAnimationFrame(() => { pending.delete(name); render(name); });
+  }
+  names.forEach(name => {
+    const section = byId(sections[name]);
+    ['input','change'].forEach(event => section.addEventListener(event, e => {
+      if (!e.target.closest('#sig-' + name + '-plot')) queue(name);
+    }));
+  });
+  byId('sig-benchmark').addEventListener('click', () => {
+    byId('cascade-setting').value = 'original';
+    byId('cascade-times').value = '1, 1, 1, 1';
+    byId('cascade-k').value = '1';
+    byId('cascade-phase').value = '0.2';
+    byId('sig-cascade-periods').value = '1';
+    byId('cascade-form').dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  byId('signal-start').addEventListener('click', () => byId('sig-benchmark').click());
+  byId('cascade-fast').addEventListener('click', () => queue('cascade'));
+  document.querySelectorAll('a[data-preset]').forEach(a => a.addEventListener('click', () => {
+    const name = {optimal:'cascade', original:'cascade', signed:'signed', unstable:'gain'}[a.dataset.preset];
+    if (name) queue(name);
+  }));
+  names.forEach(render);
+})();
+
+</script>
+</body></html>
