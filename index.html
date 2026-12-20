@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictors · Interactive proof map and numerical laboratory</title>
+<meta name="description" content="Explore 74 results on the internal stability of predictors, bounded regulation and optimal control. Read the paper, inspect Lean proofs and run numerical experiments offline.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/map.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/map.js"></script>
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<header><div class="frame bar">
+<a class="brand" href="#map"><img src="assets/mark.svg" alt="" width="34" height="34">Predictors</a>
+<nav aria-label="Main"><a href="#map" id="nav-map">Proof map</a><a href="#guide" id="nav-guide">Reading guide</a><a href="lab/index.html">Numerical lab</a><a href="#lean" id="nav-lean">Lean &amp; files</a></nav>
+<a class="file" href="Lean/Paper/Predictors_arXiv_v2.pdf" target="_blank" rel="noopener">Paper <span>PDF ↗</span></a>
+</div></header>
+<main id="content" tabindex="-1">
+<section class="hero" id="intro"><div class="frame mast">
+<div><div class="tag">Research companion <i></i> arXiv 2612.06619 <i></i> v2</div>
+<h1>Internal Stability of Predictors with Arbitrarily Long Output Delays</h1>
+<p class="subtitle">How the Cost of Waiting Shapes Optimal Control</p>
+<p class="author"><a href="https://orcid.org/0000-0003-1902-6473" target="_blank" rel="noopener">Latchezar P. Tomov</a> <span>·</span> New Bulgarian University</p>
+</div>
+<aside aria-label="An interactive example" class="case">
+<div class="between"><strong>Can one wait change the optimum?</strong><a href="#r=11.26">11.26 ↗</a></div>
+<div class="control"><small>x = c/2 &nbsp;·&nbsp; λ = 0.05</small>
+<div class="seg" role="group" aria-label="Delay bound"><button type="button" data-w="0" aria-pressed="true">D = 0</button><button type="button" data-w="1" aria-pressed="false">0 &lt; D ≤ H</button></div></div>
+<div class="scale" aria-hidden="true"><div class="axis"><span id="crit"></span><span class="fixed"></span></div><div class="ticks"><span>0</span><span>0.05</span><span>0.10</span></div></div>
+<div aria-live="polite" id="outcome"></div></aside>
+</div></section>
+<div class="frame" id="page"></div>
+<noscript><div class="frame">Enable JavaScript to use the offline map. <a href="Results.csv">Open the result list</a> or <a href="Lean/Paper/Predictors_arXiv_v2.pdf">read the article</a>.</div></noscript>
+</main>
+<footer><div class="frame between"><div>Latchezar P. Tomov <span>·</span> Predictors <span>·</span> arXiv v2</div><div><a href="#map">74 results</a><a href="lab/index.html">Experiments</a><a href="Lean/Predictors_Coverage_R8_BG.html" lang="bg">Съпоставка с Lean</a></div></div></footer>
+<dialog id="viewer" aria-labelledby="modalName">
+<header class="dhead"><strong id="modalName"></strong><button type="button" id="close" aria-label="Close dialog">Close ×</button></header>
+<div id="inside"></div>
+</dialog>
+</body></html>
